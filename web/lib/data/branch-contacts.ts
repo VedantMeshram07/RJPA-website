@@ -1,0 +1,31 @@
+// Coordinator contacts supplied by the library (xlsx, Dec 2026). Coordinators have given consent to publish.
+// Keyed by directory branch number. Branches not listed here still show names only.
+export type Contact = { mr: string; en: string; phone: string };
+export const branchContacts: Record<number, Contact[]> = {
+  1: [{"mr": "सुबोध नागराळे", "en": "Subodh Nagrale", "phone": "9921715198"}],
+  2: [{"mr": "यशवंत बागडे", "en": "Yashwant Bagde", "phone": "8275293129"}, {"mr": "निशिगंधा मून", "en": "Nishigandha Moon", "phone": "9766107046"}],
+  5: [{"mr": "आशिष चिंचखेडे", "en": "Ashish Chinchkhede", "phone": "9823128760"}],
+  6: [{"mr": "सविता रामटेके", "en": "Savita Ramteke", "phone": "8888856338"}, {"mr": "खोब्रागडे सर", "en": "Khobragade Sir", "phone": "7875859198"}],
+  10: [{"mr": "अनिकेत कुत्तरमारे", "en": "Aniket Kuttarmare", "phone": "9689899358"}],
+  15: [{"mr": "शुद्धोधन गरडकर", "en": "Shuddhodhan Gardkar", "phone": "7798132214"}, {"mr": "गायकवाड सर", "en": "Gaikwad Sir", "phone": "9145743400"}],
+  16: [{"mr": "अनिल गोटे", "en": "Anil Gote", "phone": "9420125800"}, {"mr": "अश्वजीत वानखडे", "en": "Ashwajit Wankhade", "phone": "8898280970"}, {"mr": "जयंत कोकणे", "en": "Jayant Kokane", "phone": "8698414502"}, {"mr": "अमोल जवंजाळ", "en": "Amol Jawanjal", "phone": "9321626818"}],
+  18: [{"mr": "निलेश रायबोले", "en": "Nilesh Rayabole", "phone": "7507206855"}, {"mr": "सुरेंद्र मेश्राम", "en": "Surendra Meshram", "phone": "9405975246"}, {"mr": "सिद्धार्थ गुडधे", "en": "Siddharth Gudadhe", "phone": "9673738896"}, {"mr": "रोशन पखाले", "en": "Roshan Pakhale", "phone": "8275418820"}],
+  20: [{"mr": "आशिष गुडधे", "en": "Ashish Gudadhe", "phone": "9604586485"}, {"mr": "सुजन आटोळे", "en": "Sujan Atole", "phone": "7972891712"}],
+  27: [{"mr": "खंडारे सर", "en": "Khandare Sir", "phone": "8805551462"}],
+  29: [{"mr": "प्रकाश खंडारे", "en": "Prakash Khandare", "phone": "8459229365"}, {"mr": "नितीन वानखडे", "en": "Nitin Wankhade", "phone": "7888139605"}],
+  31: [{"mr": "महेंद्र कठाणे", "en": "Mahendra Kathane", "phone": "7507789364"}],
+  32: [{"mr": "प्रमोद हातेकर", "en": "Pramod Hatekar", "phone": "9421790622"}, {"mr": "विलास पाटील", "en": "Vilas Patil", "phone": "9420718871"}, {"mr": "सुरेश वानखडे", "en": "Suresh Wankhade", "phone": "9923851500"}],
+  35: [{"mr": "सोमकुंवर सर", "en": "Somkunwar Sir", "phone": "8767795799"}],
+  39: [{"mr": "देशभ्रतार", "en": "Deshbhratar", "phone": "9405431906"}],
+  42: [{"mr": "सारंगधर पारसे", "en": "Sarangdhar Parse", "phone": "9146102904"}, {"mr": "सतीश रामटेके", "en": "Satish Ramteke", "phone": "7387680735"}],
+  43: [{"mr": "प्रकाश बनसोड", "en": "Prakash Bansod", "phone": "8788065324"}, {"mr": "विवेक यावले", "en": "Vivek Yawale", "phone": "8087383072"}],
+  44: [{"mr": "अजय वाघमारे", "en": "Ajay Waghmare", "phone": "9689230448"}],
+  49: [{"mr": "राजू गजभिये", "en": "Raju Gajbhiye", "phone": "9511734590"}, {"mr": "निखिल डांगे", "en": "Nikhil Dange", "phone": "9011221181"}],
+  50: [{"mr": "डॉ. रामटेके सर", "en": "Dr. Ramteke Sir", "phone": "8830308113"}, {"mr": "अजय डोंगरे", "en": "Ajay Dongre", "phone": "8208548527"}],
+  53: [{"mr": "धर्मराज गणवीर", "en": "Dharmaraj Ganveer", "phone": "9403015700"}],
+  57: [{"mr": "खुशाल राऊत", "en": "Khushal Raut", "phone": "9657016767"}, {"mr": "संजय बांगर सर", "en": "Sanjay Bangar Sir", "phone": "8983507692"}],
+  58: [{"mr": "निखिल कोचे", "en": "Nikhil Koche", "phone": "9284589671"}],
+  59: [{"mr": "बनसोड साहेब", "en": "Bansod Sahib", "phone": "9049637703"}],
+  61: [{"mr": "डॉ. लक्ष्मीकांत बैसाणे", "en": "Dr. Laxmikant Baisane", "phone": "8421135970"}],
+  67: [{"mr": "मनीष बागडे", "en": "Manish Bagde", "phone": "9022175160"}],
+};

@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Every colour is a design token so the client's logo colours can replace them. */
+:root {
+  --t-primary: #235298;
+  --t-primary-dark: #1a3a6e;
+  --t-accent: #d8c060;
+  --t-bg: #ffffff;
+  --t-surface: #f5f7fb;
+  --t-text: #1a1f2e;
+  --t-muted: #5b6478;
+  --t-success: #167a4c;
+  --t-danger: #a5301f;
+  --t-line: #e2e6f0;
+}
+
+@theme inline {
+  --color-primary: var(--t-primary);
+  --color-primary-dark: var(--t-primary-dark);
+  --color-accent: var(--t-accent);
+  --color-bg: var(--t-bg);
+  --color-surface: var(--t-surface);
+  --color-ink: var(--t-text);
+  --color-muted: var(--t-muted);
+  --color-success: var(--t-success);
+  --color-danger: var(--t-danger);
+  --color-line: var(--t-line);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(26 58 110 / 0.06), 0 6px 20px rgb(26 58 110 / 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Marathi gets a slightly larger base size and looser leading. */
+html[lang="mr"] {
+  --font-body: var(--font-deva), var(--font-latin);
+  font-size: 106.25%;
+}
+html[lang="mr"] body { line-height: 1.7; }
+html[lang="en"] {
+  --font-body: var(--font-latin), var(--font-deva);
+  font-size: 100%;
+}
+html[lang="en"] body { line-height: 1.55; }
+
+body {
+  background: var(--t-bg);
+  color: var(--t-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .h1 { @apply text-[1.75rem] sm:text-4xl font-bold leading-tight tracking-tight text-primary-dark; }
+  .h2 { @apply text-[1.375rem] sm:text-3xl font-bold leading-snug text-primary-dark; }
+  .h3 { @apply text-lg sm:text-xl font-semibold leading-snug text-ink; }
+  .prose-rjpa p + p { @apply mt-4; }
+  .prose-rjpa { @apply text-ink; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.5s ease both; }
+

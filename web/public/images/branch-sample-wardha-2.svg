@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="INTERIOR · DUMMY IMAGE">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c75"/><stop offset="1" stop-color="#70a9d0"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="960" cy="198" r="90" fill="#e8a317" opacity=".9"/>
+<rect y="648" width="1200" height="252" fill="#0f4c75" opacity=".55"/>
+<g fill="#fff" fill-opacity=".92">
+<rect x="355.71428571428567" y="455.1428571428571" width="488.5714285714286" height="192.85714285714286"/>
+<path d="M407.1428571428571 455.1428571428571 Q600 223.71428571428567 792.8571428571429 455.1428571428571Z"/>
+<rect x="592.2857142857143" y="159.4285714285714" width="15.42857142857143" height="90"/>
+</g>
+<g fill="#0f4c75"><rect x="553.7142857142857" y="532.2857142857142" width="92.57142857142858" height="115.71428571428572" rx="46.28571428571429"/>
+<rect x="407.1428571428571" y="519.4285714285714" width="51.42857142857143" height="90" rx="25.714285714285715"/>
+<rect x="741.4285714285714" y="519.4285714285714" width="51.42857142857143" height="90" rx="25.714285714285715"/></g>
+<g fill="#e8a317"><rect x="278.57142857142856" y="609.4285714285714" width="77.14285714285715" height="15.42857142857143" rx="3"/><rect x="285" y="591.4285714285714" width="64.28571428571429" height="15.42857142857143" rx="3"/>
+<rect x="844.2857142857143" y="609.4285714285714" width="77.14285714285715" height="15.42857142857143" rx="3"/></g>
+<text x="50%" y="94%" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" fill-opacity=".85" letter-spacing="3">INTERIOR · DUMMY IMAGE</text>
+</svg>

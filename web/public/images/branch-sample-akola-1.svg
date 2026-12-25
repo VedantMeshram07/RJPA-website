@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="BRANCH · DUMMY IMAGE">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e5a8e"/><stop offset="1" stop-color="#7bb3de"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="960" cy="148.5" r="67.5" fill="#e8a317" opacity=".9"/>
+<rect y="486" width="1200" height="189" fill="#1e5a8e" opacity=".55"/>
+<g fill="#fff" fill-opacity=".92">
+<rect x="416.7857142857143" y="341.3571428571429" width="366.42857142857144" height="144.64285714285714"/>
+<path d="M455.3571428571429 341.3571428571429 Q600 167.78571428571428 744.6428571428571 341.3571428571429Z"/>
+<rect x="594.2142857142857" y="119.57142857142856" width="11.571428571428571" height="67.5"/>
+</g>
+<g fill="#1e5a8e"><rect x="565.2857142857143" y="399.2142857142857" width="69.42857142857143" height="86.78571428571429" rx="34.714285714285715"/>
+<rect x="455.3571428571429" y="389.57142857142856" width="38.57142857142857" height="67.5" rx="19.285714285714285"/>
+<rect x="706.0714285714286" y="389.57142857142856" width="38.57142857142857" height="67.5" rx="19.285714285714285"/></g>
+<g fill="#e8a317"><rect x="358.92857142857144" y="457.07142857142856" width="57.85714285714286" height="11.571428571428571" rx="3"/><rect x="363.75" y="443.57142857142856" width="48.214285714285715" height="11.571428571428571" rx="3"/>
+<rect x="783.2142857142858" y="457.07142857142856" width="57.85714285714286" height="11.571428571428571" rx="3"/></g>
+<text x="50%" y="94%" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" fill-opacity=".85" letter-spacing="3">BRANCH · DUMMY IMAGE</text>
+</svg>
