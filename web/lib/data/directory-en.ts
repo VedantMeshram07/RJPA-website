@@ -69,4 +69,5 @@ export const directoryEn: Record<number, { name: string; coordinators: string[] 
   66: { name: "RJPA Panaji, Goa", coordinators: ["Umesh Ramteke"] },
   67: { name: "RJPA Sangulwada", coordinators: ["Manisha Bagde", "Laxmanrao Panekar", "Laxmanrao Uke", "Gangadharrao Humne", "Bhimrao Ganvir"] },
   68: { name: "RJPA Parner", coordinators: ["Prakash Sirsat"] },
+  69: { name: "Daryapur Abhyasika", coordinators: ["Dadarao Bhongale"] },
 };

@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getFacilities } from "@/lib/data";
 import { pick } from "@/lib/i18n/content";
 import { branchContacts } from "@/lib/data/branch-contacts";
-import { directory, findBySlug, branchSlug, branchText } from "@/lib/data/directory";
+import { directory, totalBranches, findBySlug, branchSlug, branchText } from "@/lib/data/directory";
 import { branchDetails } from "@/lib/data/branch-details";
 
 export function generateStaticParams() {
@@ -46,7 +46,7 @@ export default async function BranchPage({ params }: { params: Promise<{ locale:
 
   const rows: [string, string, boolean][] = [
     [mr ? "शहर / जिल्हा" : "City", cityName, true],
-    [mr ? "अभ्यासिका क्र." : "Abhyasika no.", `${num(branch.no)} / ${num(68)}`, true],
+    [mr ? "अभ्यासिका क्र." : "Abhyasika no.", `${num(branch.seq)} / ${num(totalBranches)}`, true],
     [mr ? "प्रवेश शुल्क" : "Fees", mr ? "निःशुल्क" : "Free", true],
     [mr ? "वेळ" : "Timings", d.timings ?? soon, !!d.timings],
     [mr ? "आसने" : "Seats", d.seats ? num(d.seats) : soon, !!d.seats],
@@ -69,8 +69,8 @@ export default async function BranchPage({ params }: { params: Promise<{ locale:
       <aside className="order-2 border-y-[6px] border-accent bg-primary text-white lg:border-s-[6px] lg:border-t-0">
         <div className="px-7 py-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">{mr ? "अभ्यासिका" : "Abhyasika"}</p>
-          <p className="mt-2 font-serif text-[110px] font-bold leading-none text-accent">{num(branch.no)}</p>
-          <p className="mb-6 text-sm text-white/70">{mr ? `महाराष्ट्रातील ${num(68)} पैकी` : "of 68 in Maharashtra"}</p>
+          <p className="mt-2 font-serif text-[110px] font-bold leading-none text-accent">{num(branch.seq)}</p>
+          <p className="mb-6 text-sm text-white/70">{mr ? `महाराष्ट्रातील ${num(totalBranches)} पैकी` : `of ${totalBranches} in Maharashtra`}</p>
           <dl>
             {side.map(([k, v, real]) => (
               <div key={k} className="border-t border-white/25 py-3">

@@ -85,10 +85,10 @@ Through this, the main aim was set: to shape socially aware students inspired by
   },
   {
     key: "movement.today",
-    body_mr: `आज “विहार तेथे अभ्यासिका” या संकल्पनेच्या माध्यमातून महाराष्ट्रातील विविध विहारांमध्ये अभ्यासिका सुरू आहेत. सध्या महाराष्ट्रात साधारण २८ अभ्यासिका कार्यरत आहेत.
+    body_mr: `आज “विहार तेथे अभ्यासिका” या संकल्पनेच्या माध्यमातून महाराष्ट्रातील विविध विहारांमध्ये अभ्यासिका सुरू आहेत. सध्या महाराष्ट्रात साधारण २७ अभ्यासिका कार्यरत आहेत.
 
 सन २०१२ ते २०२६ या कालावधीत या चळवळीवर सातत्याने काम करण्यात आले असून भविष्यात “विहार तेथे अभ्यासिका” ही संकल्पना संपूर्ण भारतात रुजविण्याचा अभ्यासिका टीमचा मानस आहे.`,
-    body_en: `Today, abhyasikas run in various viharas across Maharashtra through the “Vihar tethe Abhyasika” concept. At present, about 28 abhyasikas are active in Maharashtra.
+    body_en: `Today, abhyasikas run in various viharas across Maharashtra through the “Vihar tethe Abhyasika” concept. At present, about 27 abhyasikas are active in Maharashtra.
 
 The movement has worked continuously from 2012 to 2026, and the abhyasika team intends to root the “Vihar tethe Abhyasika” concept across the whole of India in the future.`,
   },

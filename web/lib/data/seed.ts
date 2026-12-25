@@ -40,7 +40,7 @@ export const settings: SiteSettings = {
 };
 
 export const impactFigures: ImpactFigure[] = [
-  { id: "imp-branches", ...pub, sort: 1, key: "branches", value: 28, is_approx: true, label_mr: "कार्यरत अभ्यासिका", label_en: "Active abhyasikas", visible: true },
+  { id: "imp-branches", ...pub, sort: 1, key: "branches", value: 27, is_approx: true, label_mr: "कार्यरत अभ्यासिका", label_en: "Active abhyasikas", visible: true },
   { id: "imp-govt", ...pub, sort: 2, key: "students_in_govt_service", value: 1567, is_approx: true, label_mr: "शासकीय सेवेत रुजू विद्यार्थी", label_en: "Students in government service", visible: true },
   { id: "imp-districts", ...pub, sort: 3, key: "districts", value: null, is_approx: false, label_mr: "जिल्हे", label_en: "Districts covered", visible: true },
   { id: "imp-benefited", ...pub, sort: 4, key: "students_benefited", value: null, is_approx: false, label_mr: "लाभ घेतलेले विद्यार्थी", label_en: "Students benefited", visible: true },
@@ -62,7 +62,7 @@ export const timeline: TimelineItem[] = [
   { id: "tl-2", ...pub, sort: 2, year: "2012", date_text_mr: "सुरुवातीची वर्षे", date_text_en: "Early years", title_mr: "डॉ. प्रशांत रोकडे, IRS यांची भूमिका", title_en: "The role of Dr. Prashant Rokde, IRS", body_mr: "अमरावती परिसरातील सामाजिक कार्यातून परिचित असलेल्या डॉ. प्रशांत रोकडे यांनी UPSC द्वारे भारतीय महसूल सेवेत निवड झाल्यानंतर आपल्या यशाचा उपयोग विद्यार्थ्यांसाठी करण्याचा विचार पुढे नेला.", body_en: "Known for social work in the Amravati area, Dr. Prashant Rokde carried forward the idea of using his success, after selection to the Indian Revenue Service through UPSC, for students." },
   { id: "tl-3", ...pub, sort: 3, year: "2013", date_text_mr: "२०१३", date_text_en: "2013", title_mr: "“विहार तेथे अभ्यासिका” ही कल्पना", title_en: "The idea of “Vihar tethe Abhyasika”", body_mr: "दुष्काळग्रस्त भागाच्या दौऱ्यात तरुणा पाटील मॅडम यांनी वापराविना पडलेली विहाराची वास्तू पाहिली आणि विहारांचे अभ्यासिकांमध्ये रूपांतर करण्याचा विचार पुढे आला.", body_en: "On a tour of a drought-hit area, Taruna Patil Madam saw an unused vihara building, and the idea of converting viharas into study centres was born." },
   { id: "tl-4", ...pub, sort: 4, year: "2013", date_text_mr: "त्यानंतर", date_text_en: "Following", title_mr: "नागपूर येथील विचारमंथन बैठक", title_en: "Brainstorming meeting in Nagpur", body_mr: "नागपूर येथे झालेल्या बैठकीत संकल्पना मांडण्यात आली. डॉ. प्रशांत रोकडे, IRS आणि इतर समन्वयकांनी तिला मान्यता देऊन अंमलबजावणीचा निर्णय घेतला.", body_en: "The concept was presented at a meeting in Nagpur. Dr. Prashant Rokde, IRS and the other coordinators approved it and decided to implement it." },
-  { id: "tl-5", ...pub, sort: 5, year: "2026", date_text_mr: "२०१२ ते २०२६", date_text_en: "2012 to 2026", title_mr: "आज", title_en: "Today", body_mr: "महाराष्ट्रात साधारण २८ अभ्यासिका कार्यरत आहेत. ही संकल्पना संपूर्ण भारतात रुजविण्याचा मानस आहे.", body_en: "About 28 abhyasikas are active across Maharashtra, with the goal of taking the concept across all of India." },
+  { id: "tl-5", ...pub, sort: 5, year: "2026", date_text_mr: "२०१२ ते २०२६", date_text_en: "2012 to 2026", title_mr: "आज", title_en: "Today", body_mr: "महाराष्ट्रात साधारण २७ अभ्यासिका कार्यरत आहेत. ही संकल्पना संपूर्ण भारतात रुजविण्याचा मानस आहे.", body_en: "About 27 abhyasikas are active across Maharashtra, with the goal of taking the concept across all of India." },
 ];
 
 export const team: TeamMember[] = [

@@ -1,12 +1,12 @@
 // Branch (abhyasika) directory transcribed from the Dashakpurti special issue, pp. 66-70.
 // Names only: coordinator phone numbers are deliberately NOT included (privacy decision; add only with consent).
 // Entry numbers follow the brochure. Please have the client verify names and spellings.
-export type DirBranch = { no: number; name: string; coordinators: string[] };
+export type DirBranch = { no: number; seq: number; name: string; coordinators: string[] };
 export type DirCity = { id: string; mr: string; en: string; branches: DirBranch[] };
 
-const b = (no: number, name: string, ...coordinators: string[]): DirBranch => ({ no, name, coordinators });
+const b = (no: number, name: string, ...coordinators: string[]): DirBranch => ({ no, seq: 0, name, coordinators });
 
-export const directory: DirCity[] = [
+const allDirectory: DirCity[] = [
   { id: "nagpur", mr: "नागपूर", en: "Nagpur", branches: [
     b(1, "तथागत धम्म विहार, विश्वकर्मा नगर अभ्यासिका", "सुबोध नगराळे"),
     b(2, "गोकुलपेठ अभ्यासिका", "निशिगंधा मून"),
@@ -43,6 +43,7 @@ export const directory: DirCity[] = [
     b(27, "एकलारा, अमरावती", "दादाराव भोगळे"),
     b(28, "सासण रामपुर, दर्यापूर, अमरावती", "विनोद सोनोने"),
     b(29, "वडनेर गंगाई, दर्यापूर", "नितीन वानखडे"),
+    b(69, "दर्यापूर, अभ्यासिका", "दादाराव भोंगळे"),
   ]},
   { id: "dhamangaon", mr: "धामणगाव", en: "Dhamangaon", branches: [
     b(30, "समता बुद्ध विहार, तिवरा, धामणगाव रेल्वे", "मनीष बागडे"),
@@ -103,7 +104,13 @@ export const directory: DirCity[] = [
   ]},
 ];
 
-export const totalBranches = directory.reduce((n, c) => n + c.branches.length, 0);
+// Only abhyasikas whose coordinators supplied contacts (client list, Dec 2026) are shown; the brochure's other entries are kept above for later.
+export const directory: DirCity[] = allDirectory
+  .map((c) => ({ ...c, branches: c.branches.filter((x) => branchContacts[x.no]) }))
+  .filter((c) => c.branches.length > 0);
+let seqNo = 0;
+for (const c of directory) for (const x of c.branches) x.seq = ++seqNo;
+export const totalBranches = seqNo;
 
 import { directoryEn } from "@/lib/data/directory-en";
 import { branchContacts } from "@/lib/data/branch-contacts";

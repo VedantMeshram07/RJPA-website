@@ -57,7 +57,7 @@ export function BranchList({ cities, locale }: { cities: DirCity[]; locale: stri
               {c.branches.map((b) => { const tx = branchText(b, locale); return (
                 <li key={b.no} className="card card-interactive relative flex gap-3 p-4">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-primary">
-                    {b.no.toLocaleString(mr ? "mr-IN" : "en-IN")}
+                    {b.seq.toLocaleString(mr ? "mr-IN" : "en-IN")}
                   </span>
                   <div className="min-w-0 flex-1">
                     <h4 className="text-base font-bold leading-snug text-ink">

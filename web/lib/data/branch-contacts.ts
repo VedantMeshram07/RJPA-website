@@ -28,4 +28,5 @@ export const branchContacts: Record<number, Contact[]> = {
   59: [{"mr": "बनसोड साहेब", "en": "Bansod Sahib", "phone": "9049637703"}],
   61: [{"mr": "डॉ. लक्ष्मीकांत बैसाणे", "en": "Dr. Laxmikant Baisane", "phone": "8421135970"}],
   67: [{"mr": "मनीष बागडे", "en": "Manish Bagde", "phone": "9022175160"}],
+  69: [{"mr":"दादाराव भोंगळे","en":"Dadarao Bhongale","phone":"7350072027"}],
 };
