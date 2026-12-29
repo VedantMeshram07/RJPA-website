@@ -7,6 +7,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale, routing } from "@/lib/i18n/routing";
 import { SITE_URL } from "@/lib/constants";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
+import { IntroSplash } from "@/components/site/IntroSplash";
+import { getQuotes } from "@/lib/data/content";
 import "../globals.css";
 
 const deva = Noto_Sans_Devanagari({
@@ -63,10 +65,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
+  const quotes = await getQuotes();
+  const skipLabel = (await getTranslations({ locale, namespace: "common" }))("skipIntro");
   return (
     <html lang={locale} className={`${deva.variable} ${inter.variable} ${mukta.variable} ${playfair.variable} ${notoSerifDeva.variable}`}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
+          <IntroSplash quotes={quotes} locale={locale} skipLabel={skipLabel} />
           <ScrollReveal />
           {children}
         </NextIntlClientProvider>

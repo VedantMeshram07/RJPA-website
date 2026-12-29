@@ -89,7 +89,6 @@ function rowToNotice(row: any): Notice {
   };
 }
 
-import { eventAddresses } from "./event-extras";
 
 function rowToEvent(row: any): EventItem {
   return {
@@ -103,8 +102,8 @@ function rowToEvent(row: any): EventItem {
     ends_at: row.ends_at,
     location_mr: row.location_mr,
     location_en: row.location_en,
-    address_mr: row.address_mr ?? eventAddresses[row.slug]?.mr,
-    address_en: row.address_en ?? eventAddresses[row.slug]?.en,
+    address_mr: row.address_mr ?? undefined,
+    address_en: row.address_en ?? undefined,
     cover_image_path: row.cover_image_path,
     branch_id: row.branch_id,
     is_published: Boolean(row.is_published),
@@ -289,7 +288,17 @@ export async function getContentBlock(key: string): Promise<ContentBlock | undef
 export async function getImpactFigures(): Promise<ImpactFigure[]> {
   const db = getDb();
   const rows = db.prepare("SELECT * FROM impact_figures WHERE is_published = 1 AND visible = 1 ORDER BY sort").all() as any[];
-  return published(rows.map(rowToImpact)).sort(bySort);
+  const items = published(rows.map(rowToImpact)).sort(bySort);
+  // "Students in government service" always equals the published success stories.
+  const n = (db.prepare("SELECT COUNT(*) c FROM success_stories WHERE is_published = 1").get() as { c: number }).c;
+  // "Places covered" = cities/towns that have at least one published abhyasika ("Other places" is not a place).
+  const places = (db.prepare("SELECT COUNT(DISTINCT c.id) c FROM dir_cities c JOIN dir_branches b ON b.city_id = c.id WHERE c.is_published = 1 AND b.is_published = 1 AND c.name_en != 'Other places'").get() as { c: number }).c;
+  return items.map((i) => {
+    if (i.key === "students_in_govt_service") return { ...i, value: n, is_approx: true, label_en: "Success stories", label_mr: "यशोगाथा" };
+    if (i.key === "districts") return { ...i, value: places, is_approx: false, label_en: "Cities and towns covered", label_mr: "समाविष्ट शहरे व गावे" };
+    if (i.key === "students_benefited" && i.value == null) return { ...i, value: 2000, is_approx: true };
+    return i;
+  });
 }
 
 export async function getFacilities(): Promise<Facility[]> {
@@ -310,16 +319,31 @@ export async function getTeamMembers(): Promise<TeamMember[]> {
   return published(rows.map(rowToTeam)).sort(bySort);
 }
 
+function dirRowToBranch(r: any): Branch {
+  const coords = JSON.parse(r.coordinators_json || "[]") as { mr?: string; en?: string }[];
+  return {
+    id: r.id, slug: r.slug, name_mr: r.name_mr, name_en: r.name_en,
+    district_mr: r.city_mr, district_en: r.city_en, city_mr: r.city_mr, city_en: r.city_en,
+    address_mr: r.address ?? "", address_en: r.address ?? "", phone: undefined,
+    coordinator_name_mr: coords[0]?.mr ?? "", coordinator_name_en: coords[0]?.en ?? "",
+    timings_mr: r.timings ?? "", timings_en: r.timings ?? "", maps_url: r.map_url ?? "",
+    lat: r.lat ?? undefined, lng: r.lng ?? undefined, description_mr: "", description_en: "",
+    photo_paths: JSON.parse(r.photos_json || "[]"), status: "active", established_year: undefined,
+    is_published: true, sort: r.sort,
+  };
+}
+const DIR_SELECT = "SELECT b.*, c.name_mr AS city_mr, c.name_en AS city_en FROM dir_branches b JOIN dir_cities c ON c.id = b.city_id";
+
+/** Branches (abhyasikas) from the directory, used to label stories and events. */
 export async function getBranches(): Promise<Branch[]> {
   const db = getDb();
-  const rows = db.prepare("SELECT * FROM branches WHERE is_published = 1 ORDER BY sort").all() as any[];
-  return published(rows.map(rowToBranch)).sort(bySort);
+  return (db.prepare(`${DIR_SELECT} ORDER BY b.sort`).all() as any[]).map(dirRowToBranch);
 }
 
 export async function getBranchBySlug(slug: string): Promise<Branch | undefined> {
   const db = getDb();
-  const row = db.prepare("SELECT * FROM branches WHERE slug = ? AND is_published = 1").get(slug) as any;
-  return row ? rowToBranch(row) : undefined;
+  const row = db.prepare(`${DIR_SELECT} WHERE b.slug = ?`).get(slug) as any;
+  return row ? dirRowToBranch(row) : undefined;
 }
 
 export async function getStories(): Promise<SuccessStory[]> {

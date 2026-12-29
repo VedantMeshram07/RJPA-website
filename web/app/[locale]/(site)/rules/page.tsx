@@ -1,23 +1,28 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/lib/i18n/routing";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { rules, rulesNoteMr, rulesNoteEn } from "@/lib/data/rules";
+import { getRules } from "@/lib/data/content";
+import { getContentBlock } from "@/lib/data";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return { title: locale === "mr" ? "अभ्यासिकेचे नियम" : "Rules of the abhyasika" };
+  return { title: (await getTranslations({ locale, namespace: "rules" }))("heroTitle") };
 }
 
 export default async function RulesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
-  setRequestLocale(locale);
+  setRequestLocale(locale); const tx = await getTranslations("rules");
+  const t = await getTranslations();
   const mr = locale === "mr";
+  const [rules, noteBlock] = await Promise.all([getRules(), getContentBlock("rules.note")]);
+  const note = noteBlock ? (mr ? noteBlock.body_mr : noteBlock.body_en || noteBlock.body_mr) : "";
+  const count = rules.length.toLocaleString(mr ? "mr-IN" : "en-IN");
   return (
     <>
       <PageHero
-        title={mr ? "अभ्यासिकेचे नियम" : "Rules of the abhyasika"}
-        intro={mr ? "शिस्त आणि सातत्य हेच यशाचे गमक. प्रत्येक अभ्यासिकेत हे १३ नियम पाळले जातात." : "Discipline and consistency are the key to success. These 13 rules are followed in every abhyasika."}
+        title={t("rules.title")}
+        intro={t("rules.intro", { count })}
       />
       <Section id="rules" className="animate-on-scroll">
         <ol className="mx-auto max-w-3xl space-y-3">
@@ -30,7 +35,7 @@ export default async function RulesPage({ params }: { params: Promise<{ locale: 
             </li>
           ))}
         </ol>
-        <p className="mx-auto mt-8 max-w-3xl rounded-xl bg-accent-50 p-4 text-accent-900">{mr ? rulesNoteMr : rulesNoteEn}</p>
+        {note && <p className="mx-auto mt-8 max-w-3xl rounded-xl bg-accent-50 p-4 text-accent-900">{note}</p>}
       </Section>
     </>
   );

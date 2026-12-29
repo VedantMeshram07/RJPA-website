@@ -50,7 +50,8 @@
     "back": "Back",
     "published": "Published",
     "breadcrumb": "Breadcrumb",
-    "opensNewTab": "(opens in a new tab)"
+    "opensNewTab": "(opens in a new tab)",
+    "skipIntro": "Skip"
   },
   "nav": {
     "home": "Home",
@@ -66,7 +67,8 @@
     "menu": "Open menu",
     "close": "Close menu",
     "main": "Main menu",
-    "mobile": "Mobile menu"
+    "mobile": "Mobile menu",
+    "donors": "Donors"
   },
   "lang": {
     "switch": "Change language",
@@ -79,6 +81,7 @@
     "quickLinks": "Quick links",
     "contact": "Contact",
     "follow": "Follow us",
+    "rules": "Abhyasika rules",
     "privacy": "Privacy policy",
     "notices": "All notices",
     "donors": "Donor hall of fame",
@@ -149,7 +152,19 @@
     "qBranches": "Branch directory",
     "qRules": "The 13 rules",
     "qLists": "List of successful students",
-    "qResources": "Study material"
+    "qResources": "Study material",
+    "storyTag": "Success story",
+    "voiceTag": "Student voice",
+    "readFull": "Read the full post",
+    "voicesTitle": "Voices from the abhyasika",
+    "voicesIntro": "Success stories and students' own words, in one place.",
+    "allStories": "All success stories",
+    "allVoices": "All student voices",
+    "prev": "Previous",
+    "next": "Next",
+    "branchesTitle": "Abhyasikas across Maharashtra and beyond",
+    "branchesIntro": "Pick a city to find the abhyasika nearest you.",
+    "selectedAs": "Selected as"
   },
   "about": {
     "title": "About RJPA",
@@ -166,7 +181,19 @@
     "hours24": "Facility generally available 24 hours",
     "hoursWomen": "For female students, generally 6 am to 8 pm",
     "hoursFriday": "Test series every Friday",
-    "hoursNote": "Timings may not be identical at every branch; please contact your branch."
+    "hoursNote": "Timings may not be identical at every branch; please contact your branch.",
+    "photoAlt": "Students and coordinators in front of an RJPA vihara",
+    "phuleAlt": "Mahatma Jyotiba Phule",
+    "phuleInitials": "JP",
+    "portraitSoon": "Portrait coming soon",
+    "phuleFullName": "Mahatma Jotirao Govindrao Phule",
+    "inspiration": "Our inspiration",
+    "phuleCite": "Mahatma Phule, “Shetkaryacha Asud” (1883)",
+    "inspirers": [
+      "Mahatma Phule",
+      "Rajarshi Shahu Maharaj",
+      "Dr. Babasaheb Ambedkar"
+    ]
   },
   "movement": {
     "title": "Our Movement",
@@ -201,7 +228,9 @@
     "quote": "“Only when every student in our society gets the opportunity to study will the movement for social change truly succeed.”",
     "closing": "“Vihar tethe Abhyasika: the Ganga of knowledge in every village, the inspiration of education in every home!”",
     "signoff": "Rashtrapita Jyotiba Phule Abhyasika (RJPA)\nFree Study Culture Movement\nPay Back to Society | Vihar tethe Abhyasika",
-    "yours": "Yours sincerely,"
+    "yours": "Yours sincerely,",
+    "nextLabel": "Next",
+    "acrossIndia": "Across all of India"
   },
   "branches": {
     "title": "Our Branches",
@@ -249,7 +278,9 @@
       "experience": "Experience",
       "article": "Article",
       "interview": "Interview"
-    }
+    },
+    "readVoices": "Read student voices",
+    "fullList": "Full list of students who succeeded"
   },
   "resources": {
     "title": "Study Resources",
@@ -290,7 +321,9 @@
     "lightboxNext": "Next",
     "lightboxOpen": "View larger",
     "video": "Video",
-    "detail": "Event details"
+    "detail": "Event details",
+    "mapLink": "Map",
+    "pastEvent": "Past event"
   },
   "join": {
     "title": "Join RJPA",
@@ -440,5 +473,87 @@
   },
   "share": {
     "text": "Rashtrapita Jyotiba Phule Abhyasika (RJPA)"
+  },
+  "branchPage": {
+    "eyebrow": "Branch profile",
+    "all": "Our branches",
+    "photoSoon": "Photo of this branch coming soon",
+    "coordinators": "Coordinators",
+    "phoneNote": "Direct phone numbers will appear here once the coordinators consent. Until then, write to us and we will put you in touch.",
+    "ask": "Ask about this branch",
+    "intro": "This branch of the Rashtrapita Jyotiba Phule Abhyasika gives students preparing for competitive exams a free place to study.",
+    "facilitiesTitle": "What you get here",
+    "facilitiesNote": "All free of charge. Details can differ by branch.",
+    "map": "Map",
+    "mapApprox": "Found by searching the branch name, so it may be approximate. The exact pin will be added once the branch confirms it.",
+    "openMap": "Open in Google Maps",
+    "city": "City",
+    "fees": "Fees",
+    "free": "Free",
+    "timings": "Timings",
+    "seats": "Seats",
+    "established": "Established",
+    "toBeAdded": "To be added",
+    "number": "Abhyasika",
+    "ofTotal": "of {total} in Maharashtra",
+    "alsoIn": "Also in {city}"
+  },
+  "branchesPage": {
+    "title": "Our branches",
+    "intro": "{count} abhyasikas across Maharashtra and beyond. Search by place or name.",
+    "note": "This list is based on the branch directory in the Dashakpurti special issue. Coordinators' phone numbers will be published only with their consent.",
+    "searchLabel": "Search branches",
+    "searchPlaceholder": "Search by vihara, place or name",
+    "all": "All",
+    "none": "No branches found.",
+    "count": "{count} abhyasikas"
+  },
+  "voices": {
+    "title": "Student voices",
+    "intro": "Students of the abhyasika share their thoughts, experiences and lessons in their own words.",
+    "dummyNote": "These posts are samples. Real posts will be published after the student's consent.",
+    "sample": "sample",
+    "readFull": "Read the full post",
+    "writeTitle": "Write your own voice",
+    "writeBody": "Send your experience, a lesson learned, or advice for new students. Coordinators will review it and publish it with your consent.",
+    "sendCta": "Send to us",
+    "all": "All voices",
+    "heroTitle": "Student voices"
+  },
+  "successList": {
+    "title": "Students who succeeded",
+    "intro": "Students who studied at Rashtrapita Jyotiba Phule Abhyasika and joined government service.",
+    "note": "This list is taken from the Dashakpurti special issue. Only name and post are shown; phone numbers are not published. Final proofreading of names is pending.",
+    "heroTitle": "Students who succeeded",
+    "searchLabel": "Search by name or post",
+    "searchPlaceholder": "Search by name or post (e.g. Railway, Police)",
+    "count": "{count} students"
+  },
+  "rules": {
+    "title": "Rules of the abhyasika",
+    "intro": "Discipline and consistency are the key to success. These {count} rules are followed in every abhyasika.",
+    "heroTitle": "Rules of the abhyasika"
+  },
+  "donors": {
+    "title": "Donor hall of fame",
+    "intro": "With heartfelt thanks to everyone whose help gave students a free place to study.",
+    "sampleNote": "These names are samples. Real names will be added here with consent.",
+    "empty": "Donor names will appear here soon.",
+    "sponsors": "Sponsors",
+    "donors": "Donors",
+    "consentNote": "Names are shown only with consent and amounts are never displayed. Tell us if you would rather stay private.",
+    "donate": "Donate",
+    "heroTitle": "Donor hall of fame"
+  },
+  "studyTour": {
+    "title": "India's first study tour",
+    "intro": "26 to 29 January 2023 · Connect the viharas, connect the society",
+    "p1": "Many tours visit cultural and religious places. This was the first study tour in the country to travel under the idea of connecting viharas and connecting society. Over four days, RJPA students and coordinators visited viharas in town after town.",
+    "p2": "The aim was to visit viharas and villages, build enthusiasm for study among students, and inspire young people from the community to aim for senior posts in administration.",
+    "p3": "The idea came from Dr. Prashant Rokade (IRS), and young coordinators carried out the responsibility. Many officers, employees and women staff took part, setting aside their daily routines.",
+    "routeTitle": "The route",
+    "source": "Source: Dashakpurti special issue (pp. 10 to 12) and the tour invitation poster.",
+    "photosTitle": "Moments from the tour",
+    "inviteAlt": "Study tour invitation"
   }
 }

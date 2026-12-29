@@ -1,11 +1,12 @@
 import Database from "better-sqlite3";
 import path from "node:path";
+import { ensureAdminSchema } from "@/lib/db/admin-schema";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const dbPath = path.join(process.cwd(), "data", "rjpa.db");
+const dbPath = process.env.RJPA_DB_PATH ?? path.join(process.cwd(), "data", "rjpa.db");
 const db = new Database(dbPath);
 
 // Enable WAL mode for better concurrency
@@ -274,7 +275,22 @@ export function initSchema() {
   `);
 }
 
+let writable: boolean | null = null;
+/** False on read-only hosts (for example Vercel), where admin edits cannot be saved. */
+export function isDbWritable() {
+  if (writable === null) {
+    try { db.prepare("INSERT OR REPLACE INTO app_meta (key, value) VALUES ('ping', ?)").run(new Date().toISOString()); writable = true; }
+    catch { writable = false; }
+  }
+  return writable;
+}
+
+let prepared = false;
 export function getDb() {
+  if (!prepared) {
+    prepared = true;
+    try { ensureAdminSchema(db); } catch (e) { if (isDbWritable()) throw e; }
+  }
   return db;
 }
 

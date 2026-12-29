@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import type { Album } from "@/lib/data/albums";
+import type { Album } from "@/lib/data/content";
 
 export function AlbumGallery({ albums, locale }: { albums: Album[]; locale: string }) {
   const mr = locale === "mr";
@@ -40,7 +40,7 @@ export function AlbumGallery({ albums, locale }: { albums: Album[]; locale: stri
         {album.photos.map((p, i) => (
           <li key={p.src}>
             <button onClick={() => setOpen(i)} className="block w-full overflow-hidden rounded-xl bg-surface focus-visible:outline-2" aria-label={`${title(album)} ${i + 1}`}>
-              <Image src={p.src} alt={`${title(album)} ${i + 1}`} width={p.w} height={p.h} sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
+              <Image src={p.src} alt={(mr ? p.caption_mr : p.caption_en) || `${title(album)} ${i + 1}`} width={p.w} height={p.h} sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
                 className="h-auto w-full transition-transform duration-300 hover:scale-[1.03]" loading="lazy" />
             </button>
           </li>

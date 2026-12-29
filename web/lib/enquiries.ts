@@ -3,28 +3,25 @@ import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { CONSENT_TEXT_VERSION, type EnquiryInput } from "./enquiry-schema";
 import { getSiteSettings } from "./data";
+import { getDb } from "@/lib/db/sqlite";
 
-// Development/demo persistence. Replace saveEnquiry() with a Supabase insert
-// (service-role key, server only) when the database is connected.
+// Enquiries are stored in the site database and read in Admin > Enquiries inbox.
 export async function saveEnquiry(input: EnquiryInput): Promise<void> {
-  const row = {
-    id: crypto.randomUUID(),
-    created_at: new Date().toISOString(),
-    type: input.type,
-    name: input.name,
-    phone: input.phone,
-    email: input.email,
-    city: input.city,
-    message: input.message,
-    extra: input.extra,
-    consent_given: input.consent,
-    consent_text_version: CONSENT_TEXT_VERSION,
-    handled: false,
-  };
+  const id = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  try {
+    getDb().prepare(
+      "INSERT INTO enquiries (id, type, name, phone, email, city, message, extra_json, consent_given, consent_text_version, handled, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,0,?)",
+    ).run(id, input.type, input.name, input.phone || null, input.email || null, input.city || null, input.message || null, JSON.stringify(input.extra ?? {}), input.consent ? 1 : 0, CONSENT_TEXT_VERSION, createdAt);
+    return;
+  } catch (err) {
+    console.error("[enquiry] database not writable, writing to a file instead", err);
+  }
+  // Fallback for read-only hosting: keep a local file so nothing is lost while testing.
   try {
     const dir = path.join(process.cwd(), ".data");
     await mkdir(dir, { recursive: true });
-    await appendFile(path.join(dir, "enquiries.jsonl"), JSON.stringify(row) + "\n", "utf8");
+    await appendFile(path.join(dir, "enquiries.jsonl"), JSON.stringify({ id, created_at: createdAt, ...input }) + "\n", "utf8");
   } catch (err) {
     console.error("[enquiry] could not persist enquiry", err);
   }

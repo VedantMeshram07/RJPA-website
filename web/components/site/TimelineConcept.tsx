@@ -62,7 +62,7 @@ function Plate({ x, i, last, arrow }: { x: { id: string; date: string; title: st
   );
 }
 
-function Flow({ items, locale }: { locale: Locale; items: { id: string; date: string; title: string; body: string }[] }) {
+function Flow({ items, locale, t }: { t: T; locale: Locale; items: { id: string; date: string; title: string; body: string }[] }) {
   const first = items.slice(0, 3), rest = items.slice(3);
   return (
     <ol className="mt-10 grid gap-y-0 lg:grid-cols-3 lg:gap-x-16">
@@ -72,8 +72,8 @@ function Flow({ items, locale }: { locale: Locale; items: { id: string; date: st
       {rest.length === 2 && (
         <li className="relative list-none">
           <div className="flex h-full min-h-[160px] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-brand-300 bg-white/60 p-7 text-center">
-            <span className="text-sm font-bold tracking-wide text-brand-700">{locale === "mr" ? "पुढे" : "Next"}</span>
-            <span className="mt-1 text-2xl font-bold text-brand-900">{locale === "mr" ? "संपूर्ण भारतात" : "Across all of India"}</span>
+            <span className="text-sm font-bold tracking-wide text-brand-700">{t("movement.nextLabel")}</span>
+            <span className="mt-1 text-2xl font-bold text-brand-900">{t("movement.acrossIndia")}</span>
           </div>
         </li>
       )}
@@ -91,7 +91,7 @@ function V2({ timeline, locale, t }: { timeline: Item[]; locale: Locale; t: T })
   return (<>
     <section className="py-14 lg:py-20"><div className="container-wide">
       <h2 className="text-3xl sm:text-4xl font-bold text-ink">{t("movement.timelineTitle")}</h2>
-      <Flow items={r} locale={locale} />
+      <Flow items={r} locale={locale} t={t} />
     </div></section>
     <section className="section-soft py-14 lg:py-20"><div className="container-wide">
       <div className="grid grid-cols-3 gap-3">

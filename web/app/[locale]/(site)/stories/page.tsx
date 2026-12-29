@@ -13,14 +13,14 @@ export const generateMetadata = ({ params }: { params: Promise<{ locale: string 
 
 export default async function StoriesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
-  setRequestLocale(locale);
+  setRequestLocale(locale); const tx = await getTranslations("stories");
   const t = await getTranslations("stories");
   const [stories, branches] = await Promise.all([getStories(), getBranches()]);
   const branchNames = Object.fromEntries(branches.map((b) => [b.id, branchVM(b, locale).name]));
   return (
     <>
       <PageHero title={t("title")} intro={t("intro")} />
-      <div className="container-wide pt-8 flex flex-wrap gap-3"><Link href="/voices" className="btn btn-outline">{locale === "mr" ? "विद्यार्थ्यांचे मनोगत वाचा" : "Read student voices"}</Link><Link href="/success-list" className="btn btn-accent">{locale === "mr" ? "यशस्वी विद्यार्थ्यांची संपूर्ण यादी" : "Full list of students who succeeded"}</Link></div>
+      <div className="container-wide pt-8 flex flex-wrap gap-3"><Link href="/voices" className="btn btn-outline">{tx("readVoices")}</Link><Link href="/success-list" className="btn btn-accent">{tx("fullList")}</Link></div>
       <Section id="stories" className="animate-on-scroll">
         {stories.length ? (
           <StoryDirectory stories={stories.map((s) => storyVM(s, locale))} branchNames={branchNames} />

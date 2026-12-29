@@ -266,3 +266,27 @@ html.reveal-ready .animate-on-scroll.visible { opacity: 1; transform: none; }
   .btn { display: none !important; }
   .card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
 }
+
+/* ---- Opening screen (quote reveal) ---- */
+.intro-splash {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 2rem 1.5rem; background: #1e3fae; color: #f6f1e4; cursor: pointer;
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s ease;
+  /* if scripts never run, the screen still leaves by itself */
+  animation: intro-fallback 0s linear 7s forwards;
+}
+.intro-splash.is-out { transform: translateY(-100%); opacity: 0.4; pointer-events: none; }
+.intro-figure { margin: 0; max-width: 46rem; text-align: center; }
+.intro-quote { margin: 0; font-size: clamp(1.45rem, 4.6vw, 2.6rem); line-height: 1.5; font-weight: 600; }
+.intro-line { display: block; }
+.intro-word { display: inline-block; opacity: 0; transform: translateY(0.55em); filter: blur(6px); animation: intro-word 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.intro-author { margin-top: 1.6rem; font-size: clamp(0.95rem, 2.2vw, 1.15rem); letter-spacing: 0.04em; opacity: 0; animation: intro-author 0.8s ease forwards; }
+.intro-author::before { content: ""; display: block; width: 3rem; height: 1px; margin: 0 auto 1rem; background: rgba(246, 241, 228, 0.55); }
+.intro-skip {
+  position: absolute; right: 1.25rem; bottom: 1.25rem; padding: 0.45rem 0.95rem; border-radius: 999px;
+  border: 1px solid rgba(246, 241, 228, 0.45); background: transparent; color: #f6f1e4; font: inherit; font-size: 0.875rem; cursor: pointer;
+}
+.intro-skip:hover { background: rgba(246, 241, 228, 0.12); }
+@keyframes intro-word { to { opacity: 1; transform: none; filter: none; } }
+@keyframes intro-author { to { opacity: 0.85; } }
+@keyframes intro-fallback { to { opacity: 0; visibility: hidden; pointer-events: none; } }

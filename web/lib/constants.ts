@@ -20,5 +20,6 @@ export const MENU = [
   { key: "events", href: "/events" },
   { key: "join", href: "/join" },
   { key: "donate", href: "/donate" },
+  { key: "donors", href: "/donors" },
   { key: "contact", href: "/contact" },
 ] as const;

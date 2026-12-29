@@ -11,7 +11,8 @@ import { getEvents, getImpactFigures, getNotices, getStories, getBranches } from
 import { eventVM, impactVM, noticeVM, storyVM, branchVM } from "@/lib/data/view";
 import { Picture } from "@/components/ui/Picture";
 import { HomeSlider, type Slide } from "@/components/site/HomeSlider";
-import { voices } from "@/lib/data/voices";
+import { getVoices, getSiteImages } from "@/lib/data/content";
+import { slotFallback } from "@/lib/data/site-image-slots";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -19,16 +20,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return buildMetadata({ locale, path: "", title: t("siteTitle"), description: t("siteDescription") });
 }
 
-import { directory, totalBranches } from "@/lib/data/directory";
-const MAP: Record<string, string> = { crowd: "p190", building: "p217", study: "p196", stage: "p130", branch: "p118", room: "p101", tour: "p126" };
+import { getDirectory } from "@/lib/data/directory";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
-  setRequestLocale(locale);
+  setRequestLocale(locale); const tx = await getTranslations("home");
   const t = await getTranslations();
-  const [impact, notices, stories, events, branches] = await Promise.all([
-    getImpactFigures(), getNotices(3), getStories(), getEvents(), getBranches(),
+  const [impact, notices, stories, events, branches, directory, voices, siteImages] = await Promise.all([
+    getImpactFigures(), getNotices(3), getStories(), getEvents(), getBranches(), getDirectory(), getVoices(), getSiteImages(),
   ]);
+  const img = (key: string) => siteImages[key]?.src || slotFallback(key);
   const now = new Date().toISOString();
   const upcoming = events.filter((e) => e.starts_at >= now);
   const recent = events.filter((e) => e.starts_at < now).reverse();
@@ -41,22 +42,30 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ];
 
   const cities = t.raw("home.cities") as string[];
-  const impactItems = impact.map((i) => impactVM(i, locale)).map((i) => i.key === "branches" ? { ...i, value: totalBranches, approx: true } : i);
-  const featuredStories = stories.slice(0, 3).map((s) => storyVM(s, locale));
+  const impactItems = impact.map((i) => impactVM(i, locale));
+  const featuredStories = stories.map((s) => storyVM(s, locale));
 
-  const BG = ["p196", "p101", "p130", "p217", "p126", "p190"];
+  const BG = [0, 1, 2, 3, 4, 5];
   const storySlides: Slide[] = featuredStories.map((st) => ({
-    id: `s-${st.slug}`, kindLabel: locale === "mr" ? "यशोगाथा" : "Success story",
-    speaker: st.name, role: `${st.post} · ${st.year}`, quote: st.summary || st.post,
+    id: `s-${st.slug}`, kindLabel: tx("storyTag"),
+    speaker: st.name, quote: st.summary || st.post,
+    // A profile is a factual line (post and department), not the student's own words, so it is shown without quotation marks.
+    ...(st.type === "profile"
+      ? { role: "", heading: tx("selectedAs"), plain: true, facts: [
+          { label: t("stories.exam"), value: t(`stories.category.${st.category}`) },
+          { label: t("common.year"), value: String(st.year) },
+          ...(() => { const b = branches.find((x) => x.id === st.branchId); return b ? [{ label: t("stories.branch"), value: branchVM(b, locale).name }] : []; })(),
+        ] }
+      : { role: `${st.post} · ${st.year}` }),
     href: st.story?.trim() ? `/stories/${st.slug}` : undefined, cta: t("common.readMore"), bg: "", photo: st.photo,
   }));
   const voiceSlides: Slide[] = voices.map((v) => { const c = locale === "mr" ? v.mr : v.en; return {
-    id: `v-${v.slug}`, kindLabel: locale === "mr" ? "विद्यार्थ्यांचे मनोगत" : "Student voice",
+    id: `v-${v.slug}`, kindLabel: tx("voiceTag"),
     speaker: c.author, role: v.tag, heading: c.title, quote: c.summary,
-    href: c.body.length ? `/voices/${v.slug}` : undefined, cta: locale === "mr" ? "संपूर्ण मनोगत वाचा" : "Read the full post", bg: "", photo: v.photo,
+    href: c.body.length ? `/voices/${v.slug}` : undefined, cta: tx("readFull"), bg: "", photo: v.photo,
   }; });
   const slides: Slide[] = [...storySlides, ...voiceSlides];
-  slides.forEach((sl, k) => { sl.bg = `/images/pack1/${BG[k % BG.length]}.jpg`; });
+  slides.forEach((sl, k) => { sl.bg = img(`home.slider.${k % BG.length}`); });
   const featuredBranches = branches.slice(0, 4).map((b) => branchVM(b, locale));
   const featuredEvents = strip.map((e) => eventVM(e, locale));
 
@@ -64,7 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-700 text-white">
-        <Image src="/images/pack1/p073.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-50 -z-10" />
+        <Image src={img("home.hero")} alt="" fill priority sizes="100vw" className="object-cover opacity-50 -z-10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-700/55 to-brand-700/95" aria-hidden />
         <div className="container-wide px-4 sm:px-8 pt-24 pb-16 lg:pt-40 lg:pb-24 max-w-5xl lg:mx-0 lg:ml-[max(1.5rem,calc((100%-1280px)/2))]">
           <span className="inline-block rounded-full border border-accent-300 text-accent-300 px-4 py-1 text-sm mb-6">{t("home.heroBadge")}</span>
@@ -88,7 +97,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 ) : (
                   <>
                     {item.approx && <span className="text-lg font-semibold text-brand-500 mr-1">{t("common.approx")}</span>}
-                    <CountUp value={item.value} locale={locale} />
+                    <CountUp value={item.value} locale={locale} />{item.key === "students_benefited" && <span>+</span>}
                   </>
                 )}
               </div>
@@ -121,7 +130,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ["stage", "row-span-2"], ["branch", ""], ["tour", "col-span-2"], ["room", ""],
             ].map(([f, c]) => (
               <div key={f} className={`relative overflow-hidden rounded-2xl ${c}`}>
-                <Image src={`/images/pack1/${MAP[f]}.jpg`} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
+                <Image src={img(`home.mosaic.${f}`)} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
               </div>
             ))}
           </div>
@@ -135,7 +144,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Study tour band */}
       <section className="grid lg:grid-cols-2 bg-brand-700 text-white" aria-labelledby="tour-title">
         <div className="relative min-h-[320px] lg:min-h-[420px]">
-          <Image src="/images/pack1/p126.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <Image src={img("home.tour")} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="p-8 sm:p-14 flex flex-col justify-center">
           <p className="text-sm font-bold tracking-wide text-accent-300">{t("home.tourDate")}</p>
@@ -151,7 +160,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-                <Image src="/images/pack1/p196.jpg" alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+                <Image src={img("home.idea")} alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
               </div>
               <div className="absolute -bottom-5 -right-2 sm:right-6 rounded-2xl bg-accent-400 text-ink px-5 py-3 shadow-lg font-bold text-lg">{MOTTO}</div>
             </div>
@@ -182,11 +191,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {slides.length > 0 && (
         <HomeSlider
           slides={slides}
-          heading={locale === "mr" ? "अभ्यासिकेतील आवाज" : "Voices from the abhyasika"}
-          sub={locale === "mr" ? "यशोगाथा आणि विद्यार्थ्यांचे स्वतःचे मनोगत, एकाच ठिकाणी." : "Success stories and students' own words, in one place."}
-          links={[{ href: "/stories", label: locale === "mr" ? "सर्व यशोगाथा" : "All success stories" }, { href: "/voices", label: locale === "mr" ? "सर्व मनोगते" : "All student voices" }]}
-          prev={locale === "mr" ? "मागील" : "Previous"}
-          next={locale === "mr" ? "पुढील" : "Next"}
+          heading={tx("voicesTitle")}
+          sub={tx("voicesIntro")}
+          links={[{ href: "/stories", label: tx("allStories") }, { href: "/voices", label: tx("allVoices") }]}
+          prev={tx("prev")}
+          next={tx("next")}
         />
       )}
 
@@ -241,8 +250,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="container-wide">
             <header className="max-w-3xl mx-auto text-center mb-10 animate-fade-in-up">
               <p className="eyebrow mb-3">{t("nav.branches")}</p>
-              <h2 id="branches-title" className="text-3xl sm:text-4xl font-bold text-brand-900 mb-4">{locale === "mr" ? "महाराष्ट्रभर आणि त्यापलीकडे अभ्यासिका" : "Abhyasikas across Maharashtra and beyond"}</h2>
-              <p className="lead mx-auto max-w-2xl">{locale === "mr" ? "शहर निवडा आणि जवळची अभ्यासिका शोधा." : "Pick a city to find the abhyasika nearest you."}</p>
+              <h2 id="branches-title" className="text-3xl sm:text-4xl font-bold text-brand-900 mb-4">{tx("branchesTitle")}</h2>
+              <p className="lead mx-auto max-w-2xl">{tx("branchesIntro")}</p>
               
             </header>
 
@@ -272,7 +281,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="container-wide px-4 sm:px-8">
           <div className="grid lg:grid-cols-5 gap-6">
             <div className="lg:col-span-3 relative isolate overflow-hidden rounded-3xl bg-brand-900 text-white min-h-[360px] flex items-end">
-              <Image src="/images/pack1/p217.jpg" alt="" fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover -z-10 opacity-60" />
+              <Image src={img("home.cta")} alt="" fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover -z-10 opacity-60" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900 via-brand-900/70 to-transparent" aria-hidden />
               <div className="p-7 sm:p-10 max-w-xl">
                 <h2 id="cta-title" className="text-3xl sm:text-4xl font-bold text-white mb-3">{t("home.bannerTitle")}</h2>

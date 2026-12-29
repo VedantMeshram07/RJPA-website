@@ -14,7 +14,7 @@ export function DesktopNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   return (
-    <nav aria-label={t("main")} className="hidden lg:block border-t border-line bg-white/90 backdrop-blur-md shadow-sm">
+    <nav aria-label={t("main")} className="hidden xl:block border-t border-line bg-white/90 backdrop-blur-md shadow-sm">
       <div className="container">
         <ul className="flex items-center justify-center gap-1 px-4 py-2">
           {MENU.filter((m) => m.key !== "donate").map((m) => {
@@ -24,7 +24,7 @@ export function DesktopNav() {
                 <Link
                   href={m.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative px-4 py-3 text-sm font-medium text-neutral-700 hover:text-brand-700 transition-colors ${active ? "text-brand-700" : ""}`}
+                  className={`relative whitespace-nowrap px-4 py-3 text-sm font-medium text-neutral-700 hover:text-brand-700 transition-colors ${active ? "text-brand-700" : ""}`}
                 >
                   {t(m.key)}
                   {active && (
@@ -52,7 +52,7 @@ export function MobileDrawer() {
     setOpen(false);
   }
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-expanded={open}

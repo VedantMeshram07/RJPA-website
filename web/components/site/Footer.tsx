@@ -71,7 +71,7 @@ export async function Footer() {
                   </Link>
                 </li>
               ))}
-              <li><Link href="/donors" className="text-brand-100 hover:text-accent-400 transition-colors text-sm">{t("footer.donors")}</Link></li>
+              <li><Link href="/rules" className="text-brand-100 hover:text-accent-400 transition-colors text-sm">{t("footer.rules")}</Link></li>
               <li><Link href="/notices" className="text-brand-100 hover:text-accent-400 transition-colors text-sm">{t("footer.notices")}</Link></li>
               <li><Link href="/privacy" className="text-brand-100 hover:text-accent-400 transition-colors text-sm">{t("footer.privacy")}</Link></li>
             </ul>
