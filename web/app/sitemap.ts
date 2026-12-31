@@ -8,6 +8,7 @@ import { getVoices } from "@/lib/data/content";
 const STATIC = ["", "/about", "/movement", "/branches", "/stories", "/resources", "/events", "/join", "/donate", "/contact", "/notices", "/privacy", "/voices", "/donors", "/study-tour", "/rules", "/success-list"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
   try {
     const [stories, events, directory, voices] = await Promise.all([getStories(), getEvents(), getDirectory(), getVoices()]);
     const paths = [
@@ -20,6 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return paths.flatMap((p) =>
       routing.locales.map((l) => ({
         url: `${SITE_URL}/${l}${p}`,
+        lastModified: now,
+        changeFrequency: p === "" || p === "/stories" || p === "/events" || p === "/notices" ? ("weekly" as const) : ("monthly" as const),
+        priority: p === "" ? 1 : STATIC.includes(p) ? 0.8 : 0.6,
         alternates: { languages: Object.fromEntries(routing.locales.map((x) => [x, `${SITE_URL}/${x}${p}`])) },
       })),
     );

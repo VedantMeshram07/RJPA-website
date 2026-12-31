@@ -7,6 +7,8 @@ import { NamedIcon } from "@/components/ui/NamedIcon";
 import { Link } from "@/lib/i18n/navigation";
 import { routing, type Locale } from "@/lib/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { SITE_URL } from "@/lib/constants";
 import { getFacilities } from "@/lib/data";
 import { pick } from "@/lib/i18n/content";
 import { getDirectory, findBranchBySlug, getTotalBranches, branchName } from "@/lib/data/directory";
@@ -20,7 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   const f = await findBranchBySlug(slug);
   if (!f) return {};
-  return buildMetadata({ locale, path: `/branches/${slug}`, title: branchName(f.branch, locale), description: "" });
+  const tm = await getTranslations({ locale, namespace: "meta" });
+  const place = f.city.id === "others" ? (locale === "mr" ? "भारत" : "India") : locale === "mr" ? `${f.city.mr}, महाराष्ट्र` : `${f.city.en}, Maharashtra`;
+  return buildMetadata({ locale, path: `/branches/${slug}`, title: branchName(f.branch, locale), description: tm("branchDesc", { name: branchName(f.branch, locale), place }) });
 }
 
 export default async function BranchPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -55,8 +59,36 @@ export default async function BranchPage({ params }: { params: Promise<{ locale:
   const coords = branch.coordinators.map((c) => ({ n: (mr ? c.mr : c.en) || c.en || c.mr, p: c.phone ?? "" }));
   const anyPhone = coords.some((c) => c.p);
 
+  const url = `${SITE_URL}/${locale}/branches/${slug}`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Library",
+    "@id": `${url}#abhyasika`,
+    name: `RJPA ${branch.name.en}`.replace(/^RJPA RJPA/, "RJPA"),
+    alternateName: branch.name.mr,
+    url,
+    isAccessibleForFree: true,
+    description: `Free study centre (abhyasika) of Rashtrapita Jyotiba Phule Abhyasika${city.id === "others" ? "" : ` in ${city.en}, Maharashtra`}.`,
+    parentOrganization: { "@id": `${SITE_URL}/#org` },
+    address: { "@type": "PostalAddress", ...(branch.address ? { streetAddress: branch.address } : {}), ...(city.id === "others" ? {} : { addressLocality: city.en, addressRegion: "Maharashtra" }), addressCountry: "IN" },
+    ...(hasPin ? { geo: { "@type": "GeoCoordinates", latitude: branch.lat, longitude: branch.lng } } : {}),
+    ...(branch.mapUrl ? { hasMap: branch.mapUrl } : {}),
+    ...(branch.timings ? { openingHours: branch.timings } : {}),
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/${locale}` },
+      { "@type": "ListItem", position: 2, name: mr ? "आमच्या शाखा" : "Our Branches", item: `${SITE_URL}/${locale}/branches` },
+      { "@type": "ListItem", position: 3, name, item: url },
+    ],
+  };
+
   return (
     <div className="grid lg:grid-cols-[1fr_320px]">
+      <JsonLd data={ld} />
+      <JsonLd data={crumbs} />
       <aside className="order-2 border-y-[6px] border-accent bg-primary text-white lg:border-s-[6px] lg:border-t-0">
         <div className="px-7 py-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">{t("number")}</p>

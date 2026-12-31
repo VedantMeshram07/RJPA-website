@@ -17,7 +17,9 @@ import { slotFallback } from "@/lib/data/site-image-slots";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   const t = await getTranslations({ locale, namespace: "meta" });
-  return buildMetadata({ locale, path: "", title: t("siteTitle"), description: t("siteDescription") });
+  const title = locale === "mr" ? "निःशुल्क अभ्यासिका, महाराष्ट्र | राष्ट्रपिता ज्योतिबा फुले अभ्यासिका (RJPA)" : "Free Study Centres in Maharashtra | Rashtrapita Jyotiba Phule Abhyasika (RJPA)";
+  const m = buildMetadata({ locale, path: "", title, description: t("siteDescription") });
+  return { ...m, title: { absolute: title } };
 }
 
 import { getDirectory } from "@/lib/data/directory";

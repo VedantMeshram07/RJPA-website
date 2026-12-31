@@ -6,6 +6,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale, routing } from "@/lib/i18n/routing";
 import { SITE_URL } from "@/lib/constants";
+import { JsonLd } from "@/components/site/JsonLd";
+import { getSiteSettings } from "@/lib/data";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { IntroSplash } from "@/components/site/IntroSplash";
 import { getQuotes } from "@/lib/data/content";
@@ -66,12 +68,46 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const quotes = await getQuotes();
+  const st = await getSiteSettings().catch(() => null);
+  const real = (v?: string) => !!v && v !== "#" && /^https?:\/\//.test(v);
+  const phones = (st?.phones ?? []).filter((p) => /[1-9]/.test(p.replace(/\D/g, "").replace(/^91/, "")));
+  const org = {
+    "@context": "https://schema.org",
+    "@type": ["NGO", "EducationalOrganization"],
+    "@id": `${SITE_URL}/#org`,
+    name: "Rashtrapita Jyotiba Phule Abhyasika (RJPA)",
+    alternateName: ["RJPA", "राष्ट्रपिता ज्योतिबा फुले अभ्यासिका"],
+    slogan: "Vihar tethe Abhyasika",
+    description: "A free study culture movement running free study centres (abhyasikas) for students preparing for competitive exams in Maharashtra, India.",
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/og-default.png`,
+    foundingDate: "2012-05-06",
+    foundingLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Amravati", addressRegion: "Maharashtra", addressCountry: "IN" } },
+    areaServed: { "@type": "AdministrativeArea", name: "Maharashtra, India" },
+    knowsLanguage: ["mr", "en"],
+    ...(st?.email ? { email: st.email } : {}),
+    ...(phones.length ? { telephone: phones[0] } : {}),
+    ...(st?.address_en ? { address: { "@type": "PostalAddress", streetAddress: st.address_en, addressRegion: "Maharashtra", addressCountry: "IN" } } : {}),
+    sameAs: Object.values(st?.social_links ?? {}).filter(real),
+  };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: "Rashtrapita Jyotiba Phule Abhyasika (RJPA)",
+    inLanguage: ["mr-IN", "en-IN"],
+    publisher: { "@id": `${SITE_URL}/#org` },
+  };
   const skipLabel = (await getTranslations({ locale, namespace: "common" }))("skipIntro");
   return (
     <html lang={locale} className={`${deva.variable} ${inter.variable} ${mukta.variable} ${playfair.variable} ${notoSerifDeva.variable}`}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <IntroSplash quotes={quotes} locale={locale} skipLabel={skipLabel} />
+          <JsonLd data={org} />
+          <JsonLd data={website} />
           <ScrollReveal />
           {children}
         </NextIntlClientProvider>

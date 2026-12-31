@@ -7,8 +7,8 @@ export const FULL_NAME = "\u0930\u093E\u0937\u094D\u091F\u094D\u0930\u092A\u093F
 // Single flag: show Devanagari digits instead of Latin digits.
 export const USE_DEVANAGARI_DIGITS = false;
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Public address of the live site. Set NEXT_PUBLIC_SITE_URL when the real domain is connected. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ethical-moccasin-porcupine-38.hostingersite.com").replace(/\/+$/, "");
 
 export const MENU = [
   { key: "home", href: "/" },

@@ -2,7 +2,8 @@
   "meta": {
     "siteTitle": "Rashtrapita Jyotiba Phule Abhyasika (RJPA)",
     "siteDescription": "The Free Study Culture Movement. Vihar tethe Abhyasika. Official website of the free study centres across Maharashtra.",
-    "titleTemplate": "%s | RJPA"
+    "titleTemplate": "%s | RJPA",
+    "branchDesc": "{name}: a free RJPA study centre (abhyasika) in {place}. Free self-study space for students preparing for competitive exams."
   },
   "brand": {
     "movement": "Free Study Culture Movement",
@@ -193,7 +194,22 @@
       "Mahatma Phule",
       "Rajarshi Shahu Maharaj",
       "Dr. Babasaheb Ambedkar"
-    ]
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": "What is RJPA?",
+      "a1": "Rashtrapita Jyotiba Phule Abhyasika (RJPA) is a free study culture movement that began on 6 May 2012 in Amravati, Maharashtra. It runs free study centres, called abhyasikas, where students prepare for competitive exams without paying any fee.",
+      "q2": "Is there any fee to study at an RJPA abhyasika?",
+      "a2": "No. Studying at an RJPA abhyasika is free. The movement works on the idea that no student should be denied an opportunity because of a lack of resources.",
+      "q3": "How many RJPA abhyasikas are there and where?",
+      "a3": "There are {count} active abhyasikas, mostly in Maharashtra, including Nagpur, Amravati, Chandrapur, Dhamangaon Railway, Arvi, Yavatmal and Bhandara, with a few elsewhere. The Our Branches page lists each one with its coordinators.",
+      "q4": "What are the study hours?",
+      "a4": "Students are encouraged to study 8 to 12 hours a day. The facility is generally available 24 hours, and timings for female students are generally 6 am to 8 pm. Timings can differ by branch, so please contact your branch.",
+      "q5": "How can I start an abhyasika in my area?",
+      "a5": "Vihara committees, youth groups, social organisations and individuals can start one by providing space in a vihara or hall, books, tables and chairs, internet and financial support. Use the Join RJPA page to get in touch.",
+      "q6": "How can I support RJPA?",
+      "a6": "You can volunteer, mentor students, donate books or funds, or help start a new abhyasika. The Donate and Join RJPA pages explain how."
+    }
   },
   "movement": {
     "title": "Our Movement",
