@@ -4,15 +4,17 @@ import { routing } from "@/lib/i18n/routing";
 import { getEvents, getStories } from "@/lib/data";
 import { getDirectory } from "@/lib/data/directory";
 import { getVoices } from "@/lib/data/content";
+import { getDonors } from "@/lib/data";
 
-const STATIC = ["", "/about", "/movement", "/branches", "/stories", "/resources", "/events", "/join", "/donate", "/contact", "/notices", "/privacy", "/voices", "/donors", "/study-tour", "/rules", "/success-list"];
+const STATIC = ["", "/about", "/movement", "/branches", "/stories", "/resources", "/events", "/join", "/donate", "/contact", "/notices", "/privacy", "/voices", "/study-tour", "/rules", "/success-list"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   try {
-    const [stories, events, directory, voices] = await Promise.all([getStories(), getEvents(), getDirectory(), getVoices()]);
+    const [stories, events, directory, voices, donors] = await Promise.all([getStories(), getEvents(), getDirectory(), getVoices(), getDonors()]);
     const paths = [
       ...STATIC,
+      ...(donors.length ? ["/donors"] : []),
       ...directory.flatMap((c) => c.branches.map((b) => `/branches/${b.slug}`)),
       ...voices.filter((v) => v.mr.body.length || v.en.body.length).map((v) => `/voices/${v.slug}`),
       ...stories.map((s) => `/stories/${s.slug}`),

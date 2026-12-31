@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { MENU, MOTTO } from "@/lib/constants";
-import { getSiteSettings } from "@/lib/data";
+import { getDonors, getSiteSettings } from "@/lib/data";
 import type { Locale } from "@/lib/i18n/routing";
 import { Logo } from "./Logo";
 
@@ -37,6 +37,7 @@ export async function Footer() {
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
   const s = await getSiteSettings();
+  const hideDonors = (await getDonors()).length === 0;
   const socials = Object.entries(s.social_links).filter(([, v]) => v) as [keyof typeof s.social_links, string][];
 
   const socialIcons = {
@@ -64,7 +65,7 @@ export async function Footer() {
           <nav aria-label={t("footer.quickLinks")} className="lg:col-span-1">
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">{t("footer.quickLinks")}</h3>
             <ul className="columns-2 gap-6 space-y-3 sm:gap-8 [&>li]:break-inside-avoid">
-              {MENU.map((m) => (
+              {MENU.filter((m) => !(hideDonors && m.key === "donors")).map((m) => (
                 <li key={m.key}>
                   <Link href={m.href} className="text-brand-100 hover:text-accent-400 transition-colors text-sm">
                     {t(`nav.${m.key}`)}

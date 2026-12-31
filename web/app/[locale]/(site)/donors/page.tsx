@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
@@ -19,6 +20,7 @@ export default async function DonorsPage({ params }: { params: Promise<{ locale:
   const t = await getTranslations();
   const mr = locale === "mr";
   const all = await getDonors();
+  if (all.length === 0) notFound();
   const rows = all.map((d) => ({ id: d.id, name: pick(d, "display_name", locale).text, kind: d.kind, logo: d.logo_path, note: d.note, dummy: !!d.is_dummy }));
   const sponsors = rows.filter((r) => r.kind === "sponsor");
   const donors = rows.filter((r) => r.kind === "donor");

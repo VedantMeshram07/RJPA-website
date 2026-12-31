@@ -3,9 +3,11 @@ import { Link } from "@/lib/i18n/navigation";
 import { LanguageToggle } from "./LanguageToggle";
 import { DesktopNav, MobileDrawer } from "./Nav";
 import { Logo } from "./Logo";
+import { getDonors } from "@/lib/data";
 
 export async function Header() {
   const t = await getTranslations();
+  const hideDonors = (await getDonors()).length === 0;
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-line shadow-sm">
       <div className="container flex items-center justify-between h-[var(--header-height)] px-4 sm:px-6 lg:px-8">
@@ -26,11 +28,11 @@ export async function Header() {
           >
             {t("common.donate")}
           </Link>
-          <MobileDrawer />
+          <MobileDrawer hideDonors={hideDonors} />
         </div>
       </div>
 
-      <DesktopNav />
+      <DesktopNav hideDonors={hideDonors} />
     </header>
   );
 }

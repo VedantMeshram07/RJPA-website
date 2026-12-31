@@ -10,14 +10,14 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 }
 
-export function DesktopNav() {
+export function DesktopNav({ hideDonors = false }: { hideDonors?: boolean }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   return (
     <nav aria-label={t("main")} className="hidden xl:block border-t border-line bg-white/90 backdrop-blur-md shadow-sm">
       <div className="container">
         <ul className="flex items-center justify-center gap-1 px-4 py-2">
-          {MENU.filter((m) => m.key !== "donate").map((m) => {
+          {MENU.filter((m) => m.key !== "donate" && !(hideDonors && m.key === "donors")).map((m) => {
             const active = isActive(pathname, m.href);
             return (
               <li key={m.key}>
@@ -40,7 +40,7 @@ export function DesktopNav() {
   );
 }
 
-export function MobileDrawer() {
+export function MobileDrawer({ hideDonors = false }: { hideDonors?: boolean }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -76,7 +76,7 @@ export function MobileDrawer() {
             </div>
             <nav aria-label={t("mobile")} className="flex-1 overflow-y-auto py-2">
               <ul className="px-4">
-                {MENU.map((m) => {
+                {MENU.filter((m) => !(hideDonors && m.key === "donors")).map((m) => {
                   const active = isActive(pathname, m.href);
                   return (
                     <li key={m.key}>

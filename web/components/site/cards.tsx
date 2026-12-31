@@ -17,8 +17,7 @@ export function FallbackNote() {
 }
 
 export function DummyBadge() {
-  const t = useTranslations("common");
-  return <Badge tone="accent">{t("dummyBadge")}</Badge>;
+  return null;
 }
 
 export function ImpactCounters({ items }: { items: ImpactVM[] }) {
