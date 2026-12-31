@@ -36,6 +36,28 @@ try {
   /* read-only copy or tables not created yet: nothing to repair */
 }
 
+// Data updates shipped with the site: every data/migrations/*.sql file runs once per database, in name order.
+// This is how new candidates, addresses and similar content reach a live database that already holds the admin's own edits.
+try {
+  const migDir = path.join(process.cwd(), "data", "migrations");
+  if (fs.existsSync(migDir)) {
+    db.exec("CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)");
+    const done = new Set((db.prepare("SELECT name FROM _migrations").all() as { name: string }[]).map((r) => r.name));
+    for (const file of fs.readdirSync(migDir).filter((n) => n.endsWith(".sql")).sort()) {
+      if (done.has(file)) continue;
+      try {
+        db.exec(fs.readFileSync(path.join(migDir, file), "utf8"));
+        db.prepare("INSERT INTO _migrations (name, applied_at) VALUES (?, datetime('now'))").run(file);
+      } catch (err) {
+        try { db.exec("ROLLBACK"); } catch { /* no open transaction */ }
+        console.error("Data update failed:", file, err);
+      }
+    }
+  }
+} catch {
+  /* read-only copy: skip */
+}
+
 export function initSchema() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS site_settings (
