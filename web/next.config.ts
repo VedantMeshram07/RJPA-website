@@ -6,11 +6,6 @@ const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
-  turbopack: {
-    resolveAlias: {
-      "better-sqlite3": "./node_modules/better-sqlite3",
-    },
-  },
   async headers() {
     return [
       {

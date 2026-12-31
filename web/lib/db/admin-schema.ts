@@ -1,4 +1,4 @@
-import type Database from "better-sqlite3";
+import type { Db } from "./compat";
 import crypto from "node:crypto";
 import { allDirectory } from "@/lib/data/legacy/directory-raw";
 import { directoryEn } from "@/lib/data/directory-en";
@@ -18,12 +18,12 @@ export const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "Rjpa@2026";
 
 const id = () => crypto.randomBytes(6).toString("hex");
 
-function hasColumn(db: Database.Database, table: string, col: string) {
+function hasColumn(db: Db, table: string, col: string) {
   return (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === col);
 }
 
 /** Creates the tables the admin panel needs and seeds them once from the original site content. Safe to run many times. */
-export function ensureAdminSchema(db: Database.Database) {
+export function ensureAdminSchema(db: Db) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT);
 

@@ -1,4 +1,4 @@
-import Database from "better-sqlite3";
+import { Db } from "./compat";
 import path from "node:path";
 import fs from "node:fs";
 import { ensureAdminSchema } from "@/lib/db/admin-schema";
@@ -18,7 +18,7 @@ if (dbPath !== bundledDb && !fs.existsSync(dbPath) && fs.existsSync(bundledDb)) 
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   fs.copyFileSync(bundledDb, dbPath);
 }
-const db = new Database(dbPath);
+const db = new Db(dbPath);
 
 // Enable WAL mode for better concurrency
 db.pragma("journal_mode = WAL");
