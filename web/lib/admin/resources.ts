@@ -331,7 +331,7 @@ export const RESOURCES: Resource[] = [
     sections: [{ fields: [
       { kind: "text", name: "key", label: "Counter", readonly: true },
       pair("label", "Label", { required: true, max: 80 }),
-      { kind: "number", name: "value", label: "Number", min: 0, help: "Leave empty to hide the number until it is confirmed. (Students in government service is counted automatically from the published success stories, so the number, approximate sign and label are fixed for it. Districts covered is counted from the cities that have a published abhyasika.)" },
+      { kind: "number", name: "value", label: "Number", min: 0, help: "Leave empty to hide the number until it is confirmed. (Students in government service is counted automatically from the published success stories, so the number, approximate sign and label are fixed for it. Active abhyasikas and Districts covered are counted from the published abhyasikas.)" },
       { kind: "bool", name: "is_approx", label: "Show as approximate (adds a +)" },
       { kind: "date", name: "as_of", label: "Figure as of" },
       { kind: "bool", name: "visible", label: "Show on the home page" },

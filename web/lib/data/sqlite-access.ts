@@ -293,7 +293,9 @@ export async function getImpactFigures(): Promise<ImpactFigure[]> {
   const n = (db.prepare("SELECT COUNT(*) c FROM success_stories WHERE is_published = 1").get() as { c: number }).c;
   // "Places covered" = cities/towns that have at least one published abhyasika ("Other places" is not a place).
   const places = (db.prepare("SELECT COUNT(DISTINCT c.id) c FROM dir_cities c JOIN dir_branches b ON b.city_id = c.id WHERE c.is_published = 1 AND b.is_published = 1 AND c.name_en != 'Other places'").get() as { c: number }).c;
+  const live = (db.prepare("SELECT COUNT(*) c FROM dir_branches WHERE is_published = 1").get() as { c: number }).c;
   return items.map((i) => {
+    if (i.key === "branches") return { ...i, value: live, is_approx: false };
     if (i.key === "students_in_govt_service") return { ...i, value: n, is_approx: true, label_en: "Success stories", label_mr: "यशोगाथा" };
     if (i.key === "districts") return { ...i, value: places, is_approx: false, label_en: "Cities and towns covered", label_mr: "समाविष्ट शहरे व गावे" };
     if (i.key === "students_benefited" && i.value == null) return { ...i, value: 2000, is_approx: true };
