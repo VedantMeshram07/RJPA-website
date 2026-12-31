@@ -339,7 +339,7 @@ export async function deleteMediaAction(id: string): Promise<{ ok: boolean; mess
   for (const [t, c] of checks) inUse += (db.prepare(`SELECT COUNT(*) c FROM ${t} WHERE ${c} LIKE ?`).get(`%${m.path}%`) as { c: number }).c;
   if (inUse) return { ok: false, message: `“${m.original_name}” is used on the website (${inUse} place${inUse > 1 ? "s" : ""}). Replace it there first.` };
   db.prepare("DELETE FROM media WHERE id = ?").run(id);
-  try { const { unlink } = await import("node:fs/promises"); const path = await import("node:path"); await unlink(path.join(process.cwd(), "data", "uploads", m.path.split("/").pop()!)); } catch { /* already gone */ }
+  try { const { unlink } = await import("node:fs/promises"); const path = await import("node:path"); await unlink(path.join((await import("@/lib/db/sqlite")).uploadsDir, m.path.split("/").pop()!)); } catch { /* already gone */ }
   logAction(me.email, "delete", "media", id, `Deleted file ${m.original_name}`);
   revalidatePath("/admin/media");
   return { ok: true, message: "File deleted." };

@@ -1,12 +1,23 @@
 import Database from "better-sqlite3";
 import path from "node:path";
+import fs from "node:fs";
 import { ensureAdminSchema } from "@/lib/db/admin-schema";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const dbPath = process.env.RJPA_DB_PATH ?? path.join(process.cwd(), "data", "rjpa.db");
+const bundledDb = path.join(process.cwd(), "data", "rjpa.db");
+const dbPath = process.env.RJPA_DB_PATH ?? bundledDb;
+
+/** Folder for admin uploads. With RJPA_DB_PATH set, uploads live next to the database (outside the app folder, so redeploys keep them). */
+export const uploadsDir = process.env.RJPA_UPLOAD_DIR ?? (process.env.RJPA_DB_PATH ? path.join(path.dirname(dbPath), "uploads") : path.join(process.cwd(), "data", "uploads"));
+
+// First start on a host with its own data folder: begin from the database shipped with the site.
+if (dbPath !== bundledDb && !fs.existsSync(dbPath) && fs.existsSync(bundledDb)) {
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  fs.copyFileSync(bundledDb, dbPath);
+}
 const db = new Database(dbPath);
 
 // Enable WAL mode for better concurrency

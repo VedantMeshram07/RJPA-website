@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { uploadsDir } from "@/lib/db/sqlite";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ name: string }
   const type = TYPES[name.split(".").pop()!.toLowerCase()];
   if (!type) return new Response("Not found", { status: 404 });
   try {
-    const buf = await readFile(path.join(process.cwd(), "data", "uploads", name));
+    const buf = await readFile(path.join(uploadsDir, name));
     return new Response(new Uint8Array(buf), { headers: { "Content-Type": type, "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff", ...(type === "application/pdf" ? { "Content-Disposition": "inline" } : {}) } });
   } catch { return new Response("Not found", { status: 404 }); }
 }

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { currentAdmin } from "@/lib/admin/auth";
-import { getDb, isDbWritable } from "@/lib/db/sqlite";
+import { getDb, isDbWritable, uploadsDir } from "@/lib/db/sqlite";
 import { newId } from "@/lib/db/admin-schema";
 import { logAction } from "@/lib/admin/log";
 
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
 
   const base = (file.name.replace(/\.[^.]+$/, "").normalize("NFKD").replace(/[^\w-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 40).toLowerCase()) || "file";
   const name = `${base}-${newId().slice(0, 6)}.${ext}`;
-  const dir = path.join(process.cwd(), "data", "uploads");
+  const dir = uploadsDir;
   try { await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, name), buf); }
   catch { return NextResponse.json({ error: "Could not store the file." }, { status: 500 }); }
 
