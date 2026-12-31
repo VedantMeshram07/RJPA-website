@@ -10,7 +10,7 @@ export function buildMetadata(opts: {
   image?: string;
   type?: "website" | "article";
 }): Metadata {
-  const { locale, path, title, description, image = "/images/og-default.png", type = "website" } = opts;
+  const { locale, path, title, description, image = "/images/og-default.jpg", type = "website" } = opts;
   const languages = Object.fromEntries(routing.locales.map((l) => [l, `/${l}${path}`]));
   return {
     title,

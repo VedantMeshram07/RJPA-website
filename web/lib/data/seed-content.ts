@@ -24,14 +24,14 @@ It was not just an idea of providing study space; it was a social and educationa
   },
   {
     key: "about.vision",
-    body_mr: `भगवान गौतम बुद्धांच्या काळातील ज्ञानपरंपरा आणि बौद्ध विहारांच्या माध्यमातून झालेल्या प्रबोधनाचा वैचारिक संदर्भ घेऊन “विहार तेथे अभ्यासिका” ही संकल्पना पुढे आली.
+    body_mr: `भगवान गौतम बुद्धांच्या काळातील ज्ञानपरंपरा आणि बौद्ध विहारांच्या माध्यमातून झालेल्या प्रबोधनाचा वैचारिक संदर्भ घेऊन “विहार तिथे अभ्यासिका” ही संकल्पना पुढे आली.
 
 आजच्या काळात विहार हे केवळ धार्मिक किंवा सामाजिक कार्यक्रमांचे ठिकाण न राहता विद्यार्थ्यांसाठी ज्ञान, अभ्यास, चिंतन आणि मार्गदर्शनाचे केंद्र बनावे, हा या संकल्पनेमागील मुख्य विचार आहे.
 
 समाजातील अनेक विद्यार्थी आर्थिक व शैक्षणिक संसाधनांच्या कमतरतेमुळे स्पर्धा परीक्षांच्या तयारीत मागे राहतात. अशा विद्यार्थ्यांना शांत अभ्यासाचे वातावरण, पुस्तके, टेबल-चेअर, इंटरनेट, स्पर्धा परीक्षांचे मार्गदर्शन आणि टेस्ट सिरीज उपलब्ध करून देण्याचा प्रयत्न या अभ्यासिकांच्या माध्यमातून केला जात आहे.
 
 यातून विद्यार्थ्यांची शैक्षणिक प्रगती साधण्याबरोबरच त्यांचे सामाजिक व आर्थिक सक्षमीकरण करणे आणि समाजाप्रती बांधिलकी असलेली पिढी घडवणे हा व्यापक उद्देश आहे.`,
-    body_en: `The concept “Vihar tethe Abhyasika” came forward drawing on the intellectual reference of the knowledge tradition of the Buddha's time and the awakening that took place through Buddhist viharas.
+    body_en: `The concept “Vihar tithe Abhyasika” came forward drawing on the intellectual reference of the knowledge tradition of the Buddha's time and the awakening that took place through Buddhist viharas.
 
 The main idea is that, today, a vihara should not remain only a place for religious or social programmes, but should become a centre of knowledge, study, reflection and guidance for students.
 
@@ -64,7 +64,7 @@ The facility is generally available 24 hours. Considering the safety of female s
 
 विहाराची अशी अवस्था पाहून त्यांच्या मनात विचार आला की, या वास्तूचा उपयोग विद्यार्थ्यांच्या शैक्षणिक विकासासाठी करता येऊ शकतो. बंद किंवा ओसाड पडलेल्या विहारांचे अभ्यासिकांमध्ये रूपांतर केले, तर त्या वास्तू पुन्हा समाजाच्या उपयोगात येतील आणि त्यातून ज्ञानाची केंद्रे निर्माण होतील, असा परिवर्तनवादी विचार त्यांच्या मनात रुजला.
 
-याच विचारातून “विहार तेथे अभ्यासिका” ही संकल्पना पुढे आली.
+याच विचारातून “विहार तिथे अभ्यासिका” ही संकल्पना पुढे आली.
 
 त्यानंतर नागपूर येथे राष्ट्रपिता ज्योतिबा फुले अभ्यासिका चळवळीची विचारमंथन बैठक आयोजित करण्यात आली. या बैठकीत नागपूर अभ्यासिकेच्या समन्वयक तरुणा पाटील मॅडम यांनी ही संकल्पना मांडली. तथागत भगवान गौतम बुद्धांच्या काळातील विहार हे ज्ञान, चिंतन आणि प्रबोधनाचे केंद्र होते. त्याच विचाराचा आधुनिक संदर्भ घेऊन आजच्या विहारांनाही विद्यार्थ्यांसाठी ज्ञान व अभ्यासाचे केंद्र बनवता येईल, असा विचार त्यांनी मांडला.
 
@@ -75,7 +75,7 @@ The facility is generally available 24 hours. Considering the safety of female s
 
 Seeing the state of the vihara, she thought that the building could be used for students' educational development. A transformative thought took root in her mind: if closed or deserted viharas are converted into study centres, those buildings will again serve society and become centres of knowledge.
 
-From this thinking, the concept “Vihar tethe Abhyasika” emerged.
+From this thinking, the concept “Vihar tithe Abhyasika” emerged.
 
 Afterwards, a brainstorming meeting of the RJPA movement was held in Nagpur. At the meeting, Taruna Patil Madam, coordinator of the Nagpur abhyasika, presented the concept. The vihara in the time of the Tathagata Lord Gautama Buddha was a centre of knowledge, reflection and awakening. Taking that thought into a modern context, she proposed that today's viharas can also become centres of knowledge and study for students.
 
@@ -85,12 +85,12 @@ Through this, the main aim was set: to shape socially aware students inspired by
   },
   {
     key: "movement.today",
-    body_mr: `आज “विहार तेथे अभ्यासिका” या संकल्पनेच्या माध्यमातून महाराष्ट्रातील विविध विहारांमध्ये अभ्यासिका सुरू आहेत. सध्या महाराष्ट्रात साधारण २७ अभ्यासिका कार्यरत आहेत.
+    body_mr: `आज “विहार तिथे अभ्यासिका” या संकल्पनेच्या माध्यमातून महाराष्ट्रातील विविध विहारांमध्ये अभ्यासिका सुरू आहेत. सध्या महाराष्ट्रात साधारण २७ अभ्यासिका कार्यरत आहेत.
 
-सन २०१२ ते २०२६ या कालावधीत या चळवळीवर सातत्याने काम करण्यात आले असून भविष्यात “विहार तेथे अभ्यासिका” ही संकल्पना संपूर्ण भारतात रुजविण्याचा अभ्यासिका टीमचा मानस आहे.`,
-    body_en: `Today, abhyasikas run in various viharas across Maharashtra through the “Vihar tethe Abhyasika” concept. At present, about 27 abhyasikas are active in Maharashtra.
+सन २०१२ ते २०२६ या कालावधीत या चळवळीवर सातत्याने काम करण्यात आले असून भविष्यात “विहार तिथे अभ्यासिका” ही संकल्पना संपूर्ण भारतात रुजविण्याचा अभ्यासिका टीमचा मानस आहे.`,
+    body_en: `Today, abhyasikas run in various viharas across Maharashtra through the “Vihar tithe Abhyasika” concept. At present, about 27 abhyasikas are active in Maharashtra.
 
-The movement has worked continuously from 2012 to 2026, and the abhyasika team intends to root the “Vihar tethe Abhyasika” concept across the whole of India in the future.`,
+The movement has worked continuously from 2012 to 2026, and the abhyasika team intends to root the “Vihar tithe Abhyasika” concept across the whole of India in the future.`,
   },
   {
     key: "movement.paybacksociety",

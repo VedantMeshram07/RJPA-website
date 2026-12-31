@@ -18,7 +18,7 @@ export async function GET() {
   const u = (p: string) => `${SITE_URL}/en${p}`;
   const body = `# Rashtrapita Jyotiba Phule Abhyasika (RJPA)
 
-> RJPA is a free study culture movement started on 6 May 2012 in Amravati, Maharashtra, India. It runs free study centres (abhyasikas) where students prepare for competitive exams at no cost. Motto: "Vihar tethe Abhyasika" (an abhyasika in every vihara). The site is available in Marathi (/mr) and English (/en).
+> RJPA is a free study culture movement started on 6 May 2012 in Amravati, Maharashtra, India. It runs free study centres (abhyasikas) where students prepare for competitive exams at no cost. Motto: "Vihar tithe Abhyasika" (an abhyasika in every vihara). The site is available in Marathi (/mr) and English (/en).
 
 ## Key facts
 - Cost to students: free.
@@ -29,7 +29,7 @@ export async function GET() {
 ## Main pages
 - [Home](${u("")}): overview, counters and success stories
 - [About RJPA](${u("/about")}): story, vision, facilities and frequently asked questions
-- [Our Movement](${u("/movement")}): the idea "Vihar tethe Abhyasika" and its timeline
+- [Our Movement](${u("/movement")}): the idea "Vihar tithe Abhyasika" and its timeline
 - [Our Branches](${u("/branches")}): every abhyasika with its coordinators
 - [Success Stories](${u("/stories")}): students who cleared competitive exams
 - [Study Resources](${u("/resources")}): notes and links for exam preparation

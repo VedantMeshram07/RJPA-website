@@ -60,6 +60,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: t("siteTitle"), template: t("titleTemplate") },
     description: t("siteDescription"),
     icons: { icon: "/images/logo.svg" },
+    openGraph: {
+      type: "website",
+      siteName: "Rashtrapita Jyotiba Phule Abhyasika (RJPA)",
+      locale: locale === "mr" ? "mr_IN" : "en_IN",
+      images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "RJPA logo" }],
+    },
+    twitter: { card: "summary_large_image", images: ["/images/og-default.jpg"] },
   };
 }
 
@@ -77,11 +84,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     "@id": `${SITE_URL}/#org`,
     name: "Rashtrapita Jyotiba Phule Abhyasika (RJPA)",
     alternateName: ["RJPA", "राष्ट्रपिता ज्योतिबा फुले अभ्यासिका"],
-    slogan: "Vihar tethe Abhyasika",
+    slogan: "Vihar tithe Abhyasika",
     description: "A free study culture movement running free study centres (abhyasikas) for students preparing for competitive exams in Maharashtra, India.",
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.png`,
-    image: `${SITE_URL}/images/og-default.png`,
+    image: `${SITE_URL}/images/og-default.jpg`,
     foundingDate: "2012-05-06",
     foundingLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Amravati", addressRegion: "Maharashtra", addressCountry: "IN" } },
     areaServed: { "@type": "AdministrativeArea", name: "Maharashtra, India" },

@@ -24,6 +24,18 @@ const db = new Db(dbPath);
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 
+// One-time spelling repair for databases created before the "विहार तिथे अभ्यासिका" fix. Safe to run repeatedly.
+try {
+  db.exec(`
+    UPDATE content_blocks SET body_mr = REPLACE(body_mr, 'विहार तेथे अभ्यासिका', 'विहार तिथे अभ्यासिका'), body_en = REPLACE(body_en, 'Vihar tethe', 'Vihar tithe')
+      WHERE body_mr LIKE '%विहार तेथे%' OR body_en LIKE '%Vihar tethe%';
+    UPDATE timeline_items SET title_mr = REPLACE(title_mr, 'विहार तेथे अभ्यासिका', 'विहार तिथे अभ्यासिका'), title_en = REPLACE(title_en, 'Vihar tethe', 'Vihar tithe')
+      WHERE title_mr LIKE '%विहार तेथे%' OR title_en LIKE '%Vihar tethe%';
+  `);
+} catch {
+  /* read-only copy or tables not created yet: nothing to repair */
+}
+
 export function initSchema() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS site_settings (

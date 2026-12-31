@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteTitle": "Rashtrapita Jyotiba Phule Abhyasika (RJPA)",
-    "siteDescription": "The Free Study Culture Movement. Vihar tethe Abhyasika. Official website of the free study centres across Maharashtra.",
+    "siteDescription": "The Free Study Culture Movement. Vihar tithe Abhyasika. Official website of the free study centres across Maharashtra.",
     "titleTemplate": "%s | RJPA",
     "branchDesc": "{name}: a free RJPA study centre (abhyasika) in {place}. Free self-study space for students preparing for competitive exams."
   },
@@ -86,7 +86,7 @@
     "privacy": "Privacy policy",
     "notices": "All notices",
     "donors": "Donor hall of fame",
-    "signoff": "Rashtrapita Jyotiba Phule Abhyasika (RJPA) · Free Study Culture Movement · Pay Back to Society | Vihar tethe Abhyasika",
+    "signoff": "Rashtrapita Jyotiba Phule Abhyasika (RJPA) · Free Study Culture Movement · Pay Back to Society | Vihar tithe Abhyasika",
     "credit": "Website by Vedant Meshram",
     "registered": "Registered trust",
     "regNumber": "Registration no.",
@@ -104,7 +104,7 @@
     "heroIntro": "Free study centres for students in viharas across Maharashtra: a calm place, books, guidance and test series, so that no student is denied opportunity.",
     "impactTitle": "Our impact",
     "impactNote": "Figures are approximate and will be updated when verified numbers are supplied.",
-    "ideaTitle": "The “Vihar tethe Abhyasika” idea",
+    "ideaTitle": "The “Vihar tithe Abhyasika” idea",
     "ideaIntro": "A movement that turns unused viharas into centres of knowledge for students.",
     "idea1Title": "The vihara: a centre of knowledge",
     "idea1Body": "In the Buddha's time the vihara was a centre of knowledge, reflection and awakening. The same thought makes today's viharas centres of study.",
@@ -126,7 +126,7 @@
       "title2": "Amravati Abhyasika",
       "desc2": "The first abhyasika that started it all. Still active today.",
       "title3": "Nagpur Abhyasika",
-      "desc3": "The birthplace of the Vihar tethe Abhyasika concept. Still active today."
+      "desc3": "The birthplace of the Vihar tithe Abhyasika concept. Still active today."
     },
     "heroBadge": "Free study-culture movement",
     "cities": [
@@ -215,7 +215,7 @@
     "title": "Our Movement",
     "intro": "The Free Study Culture Movement: from Amravati across Maharashtra since 2012.",
     "timelineTitle": "The journey of the movement",
-    "conceptTitle": "The “Vihar tethe Abhyasika” concept",
+    "conceptTitle": "The “Vihar tithe Abhyasika” concept",
     "todayTitle": "Today",
     "pbsTitle": "Pay Back to Society",
     "pbsIntro": "How the movement is funded and how society contributes.",
@@ -242,8 +242,8 @@
     "role4": "Employees and officers should guide students and use their experience for society.",
     "role5": "Resolve to set up a free abhyasika in every village and area.",
     "quote": "“Only when every student in our society gets the opportunity to study will the movement for social change truly succeed.”",
-    "closing": "“Vihar tethe Abhyasika: the Ganga of knowledge in every village, the inspiration of education in every home!”",
-    "signoff": "Rashtrapita Jyotiba Phule Abhyasika (RJPA)\nFree Study Culture Movement\nPay Back to Society | Vihar tethe Abhyasika",
+    "closing": "“Vihar tithe Abhyasika: the Ganga of knowledge in every village, the inspiration of education in every home!”",
+    "signoff": "Rashtrapita Jyotiba Phule Abhyasika (RJPA)\nFree Study Culture Movement\nPay Back to Society | Vihar tithe Abhyasika",
     "yours": "Yours sincerely,",
     "nextLabel": "Next",
     "acrossIndia": "Across all of India"

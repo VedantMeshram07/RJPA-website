@@ -327,13 +327,13 @@ Dr. Prashant Rokde, IRS, has played an important role in building this movement.
 The movement took shape from the thought that poor, deprived students and those far from educational resources should get a proper place to study, books, guidance and direction for competitive exams.
 
 It was not just an idea of providing study space; it was a social and educational movement based on the belief that “even without resources, no student should be denied opportunity.”`, placeholder: 0 },
-    { key: "about.vision", body_mr: `भगवान गौतम बुद्धांच्या काळातील ज्ञानपरंपरा आणि बौद्ध विहारांच्या माध्यमातून झालेल्या प्रबोधनाचा वैचारिक संदर्भ घेऊन “विहार तेथे अभ्यासिका” ही संकल्पना पुढे आली.
+    { key: "about.vision", body_mr: `भगवान गौतम बुद्धांच्या काळातील ज्ञानपरंपरा आणि बौद्ध विहारांच्या माध्यमातून झालेल्या प्रबोधनाचा वैचारिक संदर्भ घेऊन “विहार तिथे अभ्यासिका” ही संकल्पना पुढे आली.
 
 आजच्या काळात विहार हे केवळ धार्मिक किंवा सामाजिक कार्यक्रमांचे ठिकाण न राहता विद्यार्थ्यांसाठी ज्ञान, अभ्यास, चिंतन आणि मार्गदर्शनाचे केंद्र बनावे, हा या संकल्पनेमागील मुख्य विचार आहे.
 
 समाजातील अनेक विद्यार्थी आर्थिक व शैक्षणिक संसाधनांच्या कमतरतेमुळे स्पर्धा परीक्षांच्या तयारीत मागे राहतात. अशा विद्यार्थ्यांना शांत अभ्यासाचे वातावरण, पुस्तके, टेबल-चेअर, इंटरनेट, स्पर्धा परीक्षांचे मार्गदर्शन आणि टेस्ट सिरीज उपलब्ध करून देण्याचा प्रयत्न या अभ्यासिकांच्या माध्यमातून केला जात आहे.
 
-यातून विद्यार्थ्यांची शैक्षणिक प्रगती साधण्याबरोबरच त्यांचे सामाजिक व आर्थिक सक्षमीकरण करणे आणि समाजाप्रती बांधिलकी असलेली पिढी घडवणे हा व्यापक उद्देश आहे.`, body_en: `The concept “Vihar tethe Abhyasika” came forward drawing on the intellectual reference of the knowledge tradition of the Buddha's time and the awakening that took place through Buddhist viharas.
+यातून विद्यार्थ्यांची शैक्षणिक प्रगती साधण्याबरोबरच त्यांचे सामाजिक व आर्थिक सक्षमीकरण करणे आणि समाजाप्रती बांधिलकी असलेली पिढी घडवणे हा व्यापक उद्देश आहे.`, body_en: `The concept “Vihar tithe Abhyasika” came forward drawing on the intellectual reference of the knowledge tradition of the Buddha's time and the awakening that took place through Buddhist viharas.
 
 The main idea is that, today, a vihara should not remain only a place for religious or social programmes, but should become a centre of knowledge, study, reflection and guidance for students.
 
@@ -354,7 +354,7 @@ The facility is generally available 24 hours. Considering the safety of female s
 
 विहाराची अशी अवस्था पाहून त्यांच्या मनात विचार आला की, या वास्तूचा उपयोग विद्यार्थ्यांच्या शैक्षणिक विकासासाठी करता येऊ शकतो. बंद किंवा ओसाड पडलेल्या विहारांचे अभ्यासिकांमध्ये रूपांतर केले, तर त्या वास्तू पुन्हा समाजाच्या उपयोगात येतील आणि त्यातून ज्ञानाची केंद्रे निर्माण होतील, असा परिवर्तनवादी विचार त्यांच्या मनात रुजला.
 
-याच विचारातून “विहार तेथे अभ्यासिका” ही संकल्पना पुढे आली.
+याच विचारातून “विहार तिथे अभ्यासिका” ही संकल्पना पुढे आली.
 
 त्यानंतर नागपूर येथे राष्ट्रपिता ज्योतिबा फुले अभ्यासिका चळवळीची विचारमंथन बैठक आयोजित करण्यात आली. या बैठकीत नागपूर अभ्यासिकेच्या समन्वयक तरुणा पाटील मॅडम यांनी ही संकल्पना मांडली. तथागत भगवान गौतम बुद्धांच्या काळातील विहार हे ज्ञान, चिंतन आणि प्रबोधनाचे केंद्र होते. त्याच विचाराचा आधुनिक संदर्भ घेऊन आजच्या विहारांनाही विद्यार्थ्यांसाठी ज्ञान व अभ्यासाचे केंद्र बनवता येईल, असा विचार त्यांनी मांडला.
 
@@ -364,18 +364,18 @@ The facility is generally available 24 hours. Considering the safety of female s
 
 Seeing the state of the vihara, she thought that the building could be used for students' educational development. A transformative thought took root in her mind: if closed or deserted viharas are converted into study centres, those buildings will again serve society and become centres of knowledge.
 
-From this thinking, the concept “Vihar tethe Abhyasika” emerged.
+From this thinking, the concept “Vihar tithe Abhyasika” emerged.
 
 Afterwards, a brainstorming meeting of the RJPA movement was held in Nagpur. At the meeting, Taruna Patil Madam, coordinator of the Nagpur abhyasika, presented the concept. The vihara in the time of the Tathagata Lord Gautama Buddha was a centre of knowledge, reflection and awakening. Taking that thought into a modern context, she proposed that today's viharas can also become centres of knowledge and study for students.
 
 Dr. Prashant Rokde, IRS, and the other coordinators present approved the concept and decided to implement it.
 
 Through this, the main aim was set: to shape socially aware students inspired by the thoughts of Mahatma Jyotiba Phule, Rajarshi Shahu Maharaj and Bharatratna Dr. Babasaheb Ambedkar.`, placeholder: 0 },
-    { key: "movement.today", body_mr: `आज “विहार तेथे अभ्यासिका” या संकल्पनेच्या माध्यमातून महाराष्ट्रातील विविध विहारांमध्ये अभ्यासिका सुरू आहेत. सध्या महाराष्ट्रात साधारण २८ अभ्यासिका कार्यरत आहेत.
+    { key: "movement.today", body_mr: `आज “विहार तिथे अभ्यासिका” या संकल्पनेच्या माध्यमातून महाराष्ट्रातील विविध विहारांमध्ये अभ्यासिका सुरू आहेत. सध्या महाराष्ट्रात साधारण २८ अभ्यासिका कार्यरत आहेत.
 
-सन २०१२ ते २०२६ या कालावधीत या चळवळीवर सातत्याने काम करण्यात आले असून भविष्यात “विहार तेथे अभ्यासिका” ही संकल्पना संपूर्ण भारतात रुजविण्याचा अभ्यासिका टीमचा मानस आहे.`, body_en: `Today, abhyasikas run in various viharas across Maharashtra through the “Vihar tethe Abhyasika” concept. At present, about 28 abhyasikas are active in Maharashtra.
+सन २०१२ ते २०२६ या कालावधीत या चळवळीवर सातत्याने काम करण्यात आले असून भविष्यात “विहार तिथे अभ्यासिका” ही संकल्पना संपूर्ण भारतात रुजविण्याचा अभ्यासिका टीमचा मानस आहे.`, body_en: `Today, abhyasikas run in various viharas across Maharashtra through the “Vihar tithe Abhyasika” concept. At present, about 28 abhyasikas are active in Maharashtra.
 
-The movement has worked continuously from 2012 to 2026, and the abhyasika team intends to root the “Vihar tethe Abhyasika” concept across the whole of India in the future.`, placeholder: 0 },
+The movement has worked continuously from 2012 to 2026, and the abhyasika team intends to root the “Vihar tithe Abhyasika” concept across the whole of India in the future.`, placeholder: 0 },
     { key: "movement.paybacksociety", body_mr: `राष्ट्रपिता ज्योतिबा फुले अभ्यासिका ही संपूर्णपणे निःशुल्क अभ्यासिका आहे. ही चळवळ “Pay Back to Society” या विचारावर आधारित आहे.
 
 समाजातील शासकीय व खासगी क्षेत्रातील नोकरदार वर्ग, आर्थिकदृष्ट्या सक्षम नागरिक तसेच समाजाच्या उन्नतीसाठी योगदान देऊ इच्छिणाऱ्या व्यक्ती यांच्या सहकार्याने अभ्यासिका चालविण्यात येते.
@@ -476,7 +476,7 @@ function seedTimeline() {
   const items = [
     { id: "tl-1", year: "2012", date_text_mr: "६ मे २०१२", date_text_en: "6 May 2012", title_mr: "चळवळीची सुरुवात", title_en: "The movement begins", body_mr: "अमरावती येथील बुद्धिजीवी, अभ्यासू आणि समाजाभिमुख व्यक्तींनी विद्यार्थ्यांच्या सामाजिक, आर्थिक व शैक्षणिक उन्नतीसाठी चळवळ सुरू केली.", body_en: "Thoughtful, scholarly and socially minded people in Amravati started the movement for students' social, economic and educational upliftment.", sort: 1 },
     { id: "tl-2", year: "2012", date_text_mr: "सुरुवातीची वर्षे", date_text_en: "Early years", title_mr: "डॉ. प्रशांत रोकडे, IRS यांची भूमिका", title_en: "The role of Dr. Prashant Rokde, IRS", body_mr: "अमरावती परिसरातील सामाजिक कार्यातून परिचित असलेल्या डॉ. प्रशांत रोकडे यांनी UPSC द्वारे भारतीय महसूल सेवेत निवड झाल्यानंतर आपल्या यशाचा उपयोग विद्यार्थ्यांसाठी करण्याचा विचार पुढे नेला.", body_en: "Known for social work in the Amravati area, Dr. Prashant Rokde carried forward the idea of using his success, after selection to the Indian Revenue Service through UPSC, for students.", sort: 2 },
-    { id: "tl-3", year: "2013", date_text_mr: "२०१३", date_text_en: "2013", title_mr: "“विहार तेथे अभ्यासिका” ही कल्पना", title_en: "The idea of “Vihar tethe Abhyasika”", body_mr: "दुष्काळग्रस्त भागाच्या दौऱ्यात तरुणा पाटील मॅडम यांनी वापराविना पडलेली विहाराची वास्तू पाहिली आणि विहारांचे अभ्यासिकांमध्ये रूपांतर करण्याचा विचार पुढे आला.", body_en: "On a tour of a drought-hit area, Taruna Patil Madam saw an unused vihara building, and the idea of converting viharas into study centres was born.", sort: 3 },
+    { id: "tl-3", year: "2013", date_text_mr: "२०१३", date_text_en: "2013", title_mr: "“विहार तिथे अभ्यासिका” ही कल्पना", title_en: "The idea of “Vihar tithe Abhyasika”", body_mr: "दुष्काळग्रस्त भागाच्या दौऱ्यात तरुणा पाटील मॅडम यांनी वापराविना पडलेली विहाराची वास्तू पाहिली आणि विहारांचे अभ्यासिकांमध्ये रूपांतर करण्याचा विचार पुढे आला.", body_en: "On a tour of a drought-hit area, Taruna Patil Madam saw an unused vihara building, and the idea of converting viharas into study centres was born.", sort: 3 },
     { id: "tl-4", year: "2013", date_text_mr: "त्यानंतर", date_text_en: "Following", title_mr: "नागपूर येथील विचारमंथन बैठक", title_en: "Brainstorming meeting in Nagpur", body_mr: "नागपूर येथे झालेल्या बैठकीत संकल्पना मांडण्यात आली. डॉ. प्रशांत रोकडे, IRS आणि इतर समन्वयकांनी तिला मान्यता देऊन अंमलबजावणीचा निर्णय घेतला.", body_en: "The concept was presented at a meeting in Nagpur. Dr. Prashant Rokde, IRS and the other coordinators approved it and decided to implement it.", sort: 4 },
     { id: "tl-5", year: "2026", date_text_mr: "२०१२ ते २०२६", date_text_en: "2012 to 2026", title_mr: "आज", title_en: "Today", body_mr: "महाराष्ट्रात साधारण २८ अभ्यासिका कार्यरत आहेत. ही संकल्पना संपूर्ण भारतात रुजविण्याचा मानस आहे.", body_en: "About 28 abhyasikas are active across Maharashtra, with the goal of taking the concept across all of India.", sort: 5 },
   ];
