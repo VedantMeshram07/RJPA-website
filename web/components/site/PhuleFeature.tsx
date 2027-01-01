@@ -63,6 +63,11 @@ export async function PhuleFeature({ locale, title }: { locale: Locale; title: s
               {!mr && <span className="block italic">English rendering of the Marathi verse</span>}
             </footer>
           </blockquote>
+          <p className="mt-4 leading-relaxed text-ink/80">
+            {mr
+              ? "सत्यशोधक विचारांतून जात, धर्म आणि लिंग भेदभाव विसरून सर्व बहुजन, वंचित आणि तळागाळातील विद्यार्थ्यांना शिक्षणाच्या मुख्य प्रवाहात आणणे हा आमचा ध्यास आहे."
+              : "Through the Satyashodhak way of thinking, our passion is to bring all Bahujan, deprived and grassroots students into the mainstream of education, beyond barriers of caste, religion and gender."}
+          </p>
 
         </div>
       </div>

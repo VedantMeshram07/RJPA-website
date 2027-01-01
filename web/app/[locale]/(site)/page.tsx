@@ -109,6 +109,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <section className="border-b border-line bg-brand-50">
+        <p className="container-wide mx-auto max-w-4xl px-4 py-6 text-center text-lg font-semibold leading-relaxed text-brand-900 sm:px-8 sm:text-xl">{t("home.tagline")}</p>
+      </section>
+
       {/* Branch city strip */}
       <section aria-hidden className="marquee overflow-hidden bg-accent-100 border-b border-accent-200 py-4">
         <div className="marquee-track text-xl font-semibold text-accent-800 whitespace-nowrap">
