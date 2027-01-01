@@ -78,7 +78,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Image src={img("home.hero")} alt="" fill priority sizes="100vw" className="object-cover opacity-50 -z-10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-700/55 to-brand-700/95" aria-hidden />
         <div className="container-wide px-4 sm:px-8 pt-24 pb-16 lg:pt-40 lg:pb-24 max-w-5xl lg:mx-0 lg:ml-[max(1.5rem,calc((100%-1280px)/2))]">
-          <span className="inline-block rounded-full border border-accent-300 text-accent-300 px-4 py-1 text-sm mb-6">{t("home.heroBadge")}</span>
           <h1 className="font-extrabold leading-[1.15] text-white mb-5 text-5xl sm:text-6xl lg:text-7xl">{MOTTO}</h1>
           <p className="text-lg sm:text-xl leading-relaxed text-brand-100 max-w-2xl mb-8">{t("home.heroIntro")}</p>
           <div className="flex flex-wrap gap-4">
@@ -107,10 +106,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="border-b border-line bg-brand-50">
-        <p className="container-wide mx-auto max-w-4xl px-4 py-6 text-center text-lg font-semibold leading-relaxed text-brand-900 sm:px-8 sm:text-xl">{t("home.tagline")}</p>
       </section>
 
       {/* Branch city strip */}
